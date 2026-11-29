@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "28 novembre 2026, 13:58";
+var SALDI_AGGIORNATO = "29 novembre 2026, 14:22";
 
 var SALDI = {
 
@@ -125,8 +125,8 @@ var SALDI = {
     inizio: "2026-09-15",
     fatte_prima: 0,
     fatte: 9,
-    prenotate: 5,
-    rimaste: 12,
+    prenotate: 6,
+    rimaste: 11,
     passate: [
       "2026-09-21T14:00:00+02:00",
       "2026-10-15T09:30:00+02:00",
@@ -143,7 +143,8 @@ var SALDI = {
       { quando: "2026-12-01T09:30:00+01:00", fine: "2026-12-01T10:20:00+01:00", gestisci: "https://cal.com/booking/4sz4oipsDKsczeHHpQJWV9?changes=true" },
       { quando: "2026-12-02T10:00:00+01:00", fine: "2026-12-02T10:50:00+01:00", gestisci: "https://cal.com/booking/pmu5eHNWJ4iXSuz5z7ofPg?changes=true" },
       { quando: "2026-12-03T09:30:00+01:00", fine: "2026-12-03T10:20:00+01:00", gestisci: "https://cal.com/booking/sapq6994UgMctKtjh4RvUY?changes=true" },
-      { quando: "2026-12-04T09:30:00+01:00", fine: "2026-12-04T10:20:00+01:00", gestisci: "https://cal.com/booking/fkbxvVwwt5MQ1QDhnxPhuY?changes=true" }
+      { quando: "2026-12-04T09:30:00+01:00", fine: "2026-12-04T10:20:00+01:00", gestisci: "https://cal.com/booking/fkbxvVwwt5MQ1QDhnxPhuY?changes=true" },
+      { quando: "2026-12-07T09:00:00+01:00", fine: "2026-12-07T09:50:00+01:00", gestisci: "https://cal.com/booking/hutYXqUi6L2U1pGXGMa8qw?changes=true" }
     ],
     promemoria: "Per Fabio: Rafaela prenota con due indirizzi, uno con una enne e uno con due. Vanno tenuti tutti e due in mail-studenti.json, se no metà delle sue lezioni non viene contata."
   },
