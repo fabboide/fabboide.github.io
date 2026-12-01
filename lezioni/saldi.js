@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "30 novembre 2026, 16:26";
+var SALDI_AGGIORNATO = "1 dicembre 2026, 23:37";
 
 var SALDI = {
 
@@ -64,8 +64,8 @@ var SALDI = {
     inizio: "2026-09-28",
     fatte_prima: 0,
     fatte: 6,
-    prenotate: 0,
-    rimaste: 2,
+    prenotate: 1,
+    rimaste: 1,
     passate: [
       "2026-10-09T17:00:00+02:00",
       "2026-10-12T16:30:00+02:00",
@@ -74,7 +74,9 @@ var SALDI = {
       "2026-10-29T16:30:00+01:00",
       "2026-11-20T16:00:00+01:00"
     ],
-    prossime: [],
+    prossime: [
+      { quando: "2026-12-04T15:30:00+01:00", fine: "2026-12-04T16:20:00+01:00", gestisci: "https://cal.com/booking/rXBTqM6FBJpj9ukQyBV3GR?changes=true" }
+    ],
     promemoria: "Per Fabio: quella del 9 ottobre alle 9:00 non c'è più sul calendario, l'ha spostata lui: adesso è il 9 alle 17:00, prenotata da Cal.com il 7 ottobre, e quella la conto. · Le lezioni di agosto e inizio settembre (27/8, 28/8, 3/9, 10/9) restano fuori da questo pacchetto: il conteggio parte dal 28 settembre."
   },
 
@@ -124,8 +126,8 @@ var SALDI = {
     pacchetto: 26,
     inizio: "2026-09-15",
     fatte_prima: 0,
-    fatte: 10,
-    prenotate: 5,
+    fatte: 11,
+    prenotate: 4,
     rimaste: 11,
     passate: [
       "2026-09-21T14:00:00+02:00",
@@ -137,10 +139,10 @@ var SALDI = {
       "2026-11-24T09:30:00+01:00",
       "2026-11-26T09:00:00+01:00",
       "2026-11-27T09:30:00+01:00",
-      "2026-11-30T09:00:00+01:00"
+      "2026-11-30T09:00:00+01:00",
+      "2026-12-01T09:30:00+01:00"
     ],
     prossime: [
-      { quando: "2026-12-01T09:30:00+01:00", fine: "2026-12-01T10:20:00+01:00", gestisci: "https://cal.com/booking/4sz4oipsDKsczeHHpQJWV9?changes=true" },
       { quando: "2026-12-02T10:00:00+01:00", fine: "2026-12-02T10:50:00+01:00", gestisci: "https://cal.com/booking/pmu5eHNWJ4iXSuz5z7ofPg?changes=true" },
       { quando: "2026-12-03T09:30:00+01:00", fine: "2026-12-03T10:20:00+01:00", gestisci: "https://cal.com/booking/sapq6994UgMctKtjh4RvUY?changes=true" },
       { quando: "2026-12-04T09:30:00+01:00", fine: "2026-12-04T10:20:00+01:00", gestisci: "https://cal.com/booking/fkbxvVwwt5MQ1QDhnxPhuY?changes=true" },
