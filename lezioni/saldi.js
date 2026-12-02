@@ -123,12 +123,12 @@ var SALDI = {
 
   "rafaela-yrd": {
     nome: "Rafaela",
-    pacchetto: 26,
+    pacchetto: 46,
     inizio: "2026-09-15",
     fatte_prima: 0,
     fatte: 11,
     prenotate: 4,
-    rimaste: 11,
+    rimaste: 31,
     passate: [
       "2026-09-21T14:00:00+02:00",
       "2026-10-15T09:30:00+02:00",
