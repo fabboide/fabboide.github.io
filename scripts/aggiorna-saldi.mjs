@@ -199,7 +199,9 @@ async function main() {
 
   const resoconto = [];
   const senzaMail = [];
+  const conMail = new Set();
   const sospetti = [];
+  const sfondati = [];
   const senzaFirma = [];
 
   for (const codice of Object.keys(saldi)) {
@@ -213,6 +215,8 @@ async function main() {
       senzaMail.push(codice);
       continue;
     }
+
+    conMail.add(codice);
 
     const da = new Date((s.inizio || "2000-01-01") + "T00:00:00Z").toISOString();
     const perId = new Map();
@@ -251,13 +255,23 @@ async function main() {
     const prenotate = prossime.length;
     const rimaste = pacchetto - fatte - prenotate;
 
-    const prima = Number(s.rimaste);
-    const salto = Number.isFinite(prima) ? Math.abs(rimaste - prima) : 0;
+    /* Il freno guarda solo le lezioni che SPARISCONO dal calendario: se ne
+       spariscono tante e un guaio vero (calendario non raggiungibile, mail
+       cambiata, eventi cancellati per sbaglio). Lezioni in piu invece sono
+       normalissime: un pacchetto comprato, o quattro prenotazioni di fila.
+       Il vecchio freno guardava "rimaste", che cambia anche quando aggiungo
+       un pacchetto a mano, e cosi restava incastrato per sempre. */
+    const vistiPrima = Number(s.fatte) + Number(s.prenotate);
+    const vistiOra = fatte + prenotate;
+    const sparite = Number.isFinite(vistiPrima) ? vistiPrima - vistiOra : 0;
 
-    if (!FORZA && (rimaste < 0 || salto > SALTO_SOSPETTO)) {
-      sospetti.push({ codice, prima, dopo: rimaste, fatte, prenotate });
+    if (!FORZA && sparite > SALTO_SOSPETTO) {
+      sospetti.push({ codice, prima: vistiPrima, dopo: vistiOra, fatte, prenotate });
       continue;
     }
+
+    /* Pacchetto finito: il saldo resta a zero sulla pagina, ma lo segnalo. */
+    if (rimaste < 0) sfondati.push({ codice, oltre: -rimaste });
 
     s.fatte = fatte;
     s.prenotate = prenotate;
@@ -270,6 +284,19 @@ async function main() {
       rimaste: s.rimaste,
       prossima: prossime.length ? prossime[0].quando : null
     });
+  }
+
+  /* Sentinella: se uno studente con la mail registrata ha ancora una
+     lezione "prenotata" che e gia passata da piu di un giorno, vuol dire
+     che il suo conteggio e fermo. Non lo aggiusto da solo, lo urlo. */
+  const fermi = [];
+  for (const codice of Object.keys(saldi)) {
+    if (!conMail.has(codice)) continue;
+    const vecchia = (saldi[codice].prossime || []).find(function (v) {
+      const t = new Date(v.fine || v.quando).getTime();
+      return Number.isFinite(t) && t < adesso - 864e5;
+    });
+    if (vecchia) fermi.push({ codice, quando: vecchia.quando });
   }
 
   const nuovo = serializza(intestazione, saldi, oraDiRoma());
@@ -291,12 +318,27 @@ async function main() {
   }
   if (sospetti.length) {
     out.push("");
-    out.push("NON pubblicati, salto sospetto (serve un controllo a mano):");
+    out.push("NON pubblicati, sono sparite troppe lezioni (controllo a mano):");
     for (const x of sospetti) {
-      out.push("- " + x.codice + ": rimaste " + x.prima + " -> " + x.dopo +
+      out.push("- " + x.codice + ": lezioni viste " + x.prima + " -> " + x.dopo +
         " (fatte " + x.fatte + ", prenotate " + x.prenotate + ")");
     }
     out.push("Se il conto e giusto, rilancia a mano con l'opzione forza.");
+  }
+  if (sfondati.length) {
+    out.push("");
+    out.push("Pacchetto finito, lezioni oltre il pacchetto (saldo tenuto a 0):");
+    for (const x of sfondati) {
+      out.push("- " + x.codice + ": " + x.oltre + " oltre il pacchetto");
+    }
+  }
+  if (fermi.length) {
+    out.push("");
+    out.push("ATTENZIONE, conteggio fermo: questi hanno ancora in pagina una");
+    out.push("lezione prenotata che e gia passata, quindi non si aggiornano:");
+    for (const x of fermi) {
+      out.push("- " + x.codice + ": " + x.quando.slice(0, 16).replace("T", " "));
+    }
   }
   if (senzaFirma.length) {
     out.push("");
@@ -311,6 +353,9 @@ async function main() {
   console.log(testoOut);
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, testoOut + "\n");
+  }
+  if (process.env.GITHUB_OUTPUT && (sospetti.length || fermi.length)) {
+    appendFileSync(process.env.GITHUB_OUTPUT, "attenzione=1\n");
   }
 }
 
