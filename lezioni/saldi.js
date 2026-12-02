@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "1 dicembre 2026, 23:37";
+var SALDI_AGGIORNATO = "2 dicembre 2026, 12:05";
 
 var SALDI = {
 
@@ -126,9 +126,9 @@ var SALDI = {
     pacchetto: 46,
     inizio: "2026-09-15",
     fatte_prima: 0,
-    fatte: 11,
-    prenotate: 4,
-    rimaste: 31,
+    fatte: 13,
+    prenotate: 3,
+    rimaste: 30,
     passate: [
       "2026-09-21T14:00:00+02:00",
       "2026-10-15T09:30:00+02:00",
@@ -137,13 +137,14 @@ var SALDI = {
       "2026-11-12T09:30:00+01:00",
       "2026-11-16T09:00:00+01:00",
       "2026-11-24T09:30:00+01:00",
+      "2026-11-25T09:00:00+01:00",
       "2026-11-26T09:00:00+01:00",
       "2026-11-27T09:30:00+01:00",
       "2026-11-30T09:00:00+01:00",
-      "2026-12-01T09:30:00+01:00"
+      "2026-12-01T09:30:00+01:00",
+      "2026-12-02T10:00:00+01:00"
     ],
     prossime: [
-      { quando: "2026-12-02T10:00:00+01:00", fine: "2026-12-02T10:50:00+01:00", gestisci: "https://cal.com/booking/pmu5eHNWJ4iXSuz5z7ofPg?changes=true" },
       { quando: "2026-12-03T09:30:00+01:00", fine: "2026-12-03T10:20:00+01:00", gestisci: "https://cal.com/booking/sapq6994UgMctKtjh4RvUY?changes=true" },
       { quando: "2026-12-04T09:30:00+01:00", fine: "2026-12-04T10:20:00+01:00", gestisci: "https://cal.com/booking/fkbxvVwwt5MQ1QDhnxPhuY?changes=true" },
       { quando: "2026-12-07T09:00:00+01:00", fine: "2026-12-07T09:50:00+01:00", gestisci: "https://cal.com/booking/hutYXqUi6L2U1pGXGMa8qw?changes=true" }
