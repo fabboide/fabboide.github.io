@@ -9,7 +9,7 @@
    File pubblico: niente mail, niente cognomi, niente note private.
    =================================================================== */
 
-var PIANO_AGGIORNATO = "26 novembre 2026, 16:45";
+var PIANO_AGGIORNATO = "2 dicembre 2026, 05:58";
 
 var PIANO = {
 
@@ -157,39 +157,44 @@ var PIANO = {
 
   "elena-8qw": {
     "nome": "Elena",
-    "aggiornato": "6 novembre 2026",
+    "aggiornato": "1 dicembre 2026",
     "ultima": {
-      "quando": "2026-11-06T17:30:00+01:00",
+      "quando": "2026-12-01T17:30:00+01:00",
       "fatto": [
-        "Senza ripetere: ne, ci e i pronomi parlando"
+        "Le preposizioni semplici e articolate"
       ]
     },
     "prossima": {
-      "quando": "2026-11-13T17:00:00+01:00",
-      "obiettivo": "Andiamo avanti con ne, ci e i pronomi: prima le tue domande sulla grammatica, poi tutto a voce.",
+      "quando": "2026-12-04T17:00:00+01:00",
+      "obiettivo": "Le preposizioni dentro il parlato di tutti i giorni: dal dentista, sul divano, in macchina, da tre anni.",
       "attivita": [
         {
-          "titolo": "Le tue domande sulla guida «Le paroline»",
+          "titolo": "Al volo",
           "href": "",
-          "nota": "Partiamo da quello che non ti torna"
+          "nota": "Domande di tutti i giorni: la preposizione deve uscire da sola"
         },
         {
-          "titolo": "Senza ripetere",
+          "titolo": "Sembra uguale",
           "href": "",
-          "nota": "Più veloce, anche con due paroline insieme"
+          "nota": "A casa o in casa? In macchina o con la macchina? Spiegami la differenza"
+        },
+        {
+          "titolo": "Parole bomba",
+          "href": "",
+          "nota": "Racconti per due minuti e ogni 15 secondi cade una preposizione"
         }
       ]
     },
     "compiti": [
       {
-        "titolo": "Ne, ci e i pronomi",
-        "href": "https://talkwithfabio.com/esercizi/pronomi/",
-        "nota": "Allenamento e sfida da 60 secondi"
+        "titolo": "La guida in PDF",
+        "href": "",
+        "nota": "Le preposizioni nella vita di tutti i giorni: te la manda Fabio"
       },
       {
-        "titolo": "Due pronomi insieme",
-        "href": "https://talkwithfabio.com/esercizi/pronomi-combinati/",
-        "nota": "Glielo, me ne, ce l'ho"
+        "titolo": "Prepositions, simple and articulated",
+        "href": "https://talkwithfabio.com/esercizi/preposizioni/",
+        "nota": "Ogni giro costruisce frasi nuove"
       }
     ]
   },

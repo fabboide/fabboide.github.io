@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preposizioni al volo · Talk with Fabio</title>
+<meta name="description" content="Le preposizioni semplici e articolate dentro le frasi di tutti i giorni: domande al volo, coppie che sembrano uguali e parole bomba.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="https://talkwithfabio.com/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://talkwithfabio.com/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="https://talkwithfabio.com/apple-touch-icon.png">
+<meta name="theme-color" content="#F7F4EC">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{
+  --basil:#2E5E4E; --basil-deep:#16233F; --tomato:#C4312B; --lemon:#E8A33D;
+  --kraft:#D9BC8C; --stone:#F7F4EC; --paper:#FFFDF8;
+  --ink:#16233F; --muted:#4A5670; --line:#DFD8C7; --ok:#2E5E4E; --warn:#C4312B;
+  --bubble:#E7F0EA;
+  --hand:"Caveat","Segoe Script",cursive;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --text:"Newsreader",Georgia,"Times New Roman",serif;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--text);font-size:1.05rem;line-height:1.6}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+
+/* Barra e testata */
+.topbar{border-bottom:1px solid var(--line);background:var(--paper)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:var(--display);font-weight:700}
+.logo-mark{width:21px;height:21px;border-radius:50%;border:1px solid var(--ink);background:conic-gradient(from 180deg,#E8A33D 0 25%,#C4312B 0 50%,#2E5E4E 0 75%,#16233F 0)}
+.back-link{font-family:var(--display);font-weight:600;font-size:.9rem;color:inherit}
+.ribbon{height:8px;background:repeating-linear-gradient(135deg,var(--tomato) 0 14px,var(--lemon) 14px 28px,var(--basil) 28px 42px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+header.sign{padding:40px 0 6px}
+.sign h1{font-family:var(--display);font-weight:800;font-size:clamp(2.5rem,7vw,4.2rem);line-height:.95;margin:0;color:var(--tomato)}
+.sign p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.en{color:var(--muted);font-style:italic;font-size:.88em}
+
+/* Linguette */
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:2px solid var(--line)}
+nav.steps button{font-family:var(--display);background:none;border:0;padding:10px 13px 12px;font-weight:700;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px}
+nav.steps button .n{font-family:var(--hand);font-size:1.4rem;margin-right:6px;font-weight:400}
+nav.steps button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--tomato)}
+nav.steps .side{margin-left:auto;color:var(--basil)}
+section.phase{display:none}
+section.phase.active{display:block}
+h2{font-family:var(--display);font-weight:700;font-size:1.7rem;margin:10px 0 4px}
+h3{font-family:var(--display);font-size:1.08rem;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:72ch}
+
+/* Pezzi comuni */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.btn{font-family:var(--display);font-weight:700;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 16px}
+.btn.red{background:var(--tomato);border-color:var(--tomato)}
+.btn.green{background:var(--basil);border-color:var(--basil)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.timer{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700}
+.timer output{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+.timer.zero output{color:var(--tomato)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:var(--display);font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{font-family:var(--display);font-weight:700;color:var(--basil)}
+
+
+
+/* Comuni presi da Che mi racconti? */
+.nota-gram{font-family:var(--hand);font-size:1.22rem;color:var(--tomato);margin-top:10px}
+.riga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.vuoto{color:var(--muted);text-align:center;padding:26px 10px}
+/* Appunti */
+.appunti{margin-top:26px}
+.appunti textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);resize:vertical;font-family:var(--text)}
+.appunti .riga{justify-content:space-between}
+.salvato{font-family:var(--hand);font-size:1.15rem;color:var(--basil)}
+
+
+/* Preposizioni al volo */
+.riga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.mini{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+.btn.giallo{background:var(--lemon);border-color:var(--lemon);color:var(--ink)}
+.btn.grande{font-size:1.08rem;padding:11px 20px}
+.carta{border:2px solid var(--ink);border-radius:20px;background:var(--paper);padding:20px 22px;min-height:200px;position:relative}
+.carta .et{font-family:var(--hand);font-size:1.3rem;color:var(--basil);margin:0 0 4px}
+.carta .q{font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,4.6vw,2rem);line-height:1.15;margin:0}
+.carta .sv{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:none}
+.carta.aperta .sv{display:block}
+.sv .ris{font-family:var(--display);font-size:1.15rem;line-height:1.5;margin:0}
+.sv b{color:var(--tomato)}
+.sv .nb{font-family:var(--hand);font-size:1.2rem;color:var(--basil);margin:6px 0 0}
+.punteggi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.punteggi div{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 10px;text-align:center}
+.punteggi span{display:block;font-size:.82rem;color:var(--muted)}
+.punteggi b{font-family:var(--display);font-size:1.5rem}
+.punteggi .verde b{color:var(--basil)}
+.punteggi .giallo b{color:var(--lemon)}
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+@media (max-width:560px){.coppia{grid-template-columns:1fr}}
+.coppia p{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--stone);padding:12px 14px;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.coppia p b{color:var(--tomato)}
+.bomba-box{text-align:center;padding:18px 10px}
+.bomba{display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,10vw,3.6rem);color:var(--tomato);border:3px solid var(--tomato);border-radius:22px;padding:4px 26px;min-width:3.4em;transition:transform .2s}
+.bomba.pop{transform:scale(1.12)}
+.tema{font-family:var(--display);font-weight:800;font-size:1.4rem;margin:0 0 4px}
+.tema-en{color:var(--muted);font-size:.95rem;margin:0}
+.barra{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:12px}
+.barra i{display:block;height:100%;background:var(--tomato);width:0}
+.tab-art{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+.tab-art th,.tab-art td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+.tab-art th{background:var(--stone);font-family:var(--display)}
+.tab-art td:first-child{font-weight:700;font-family:var(--display)}
+.stato{font-family:var(--hand);font-size:1.2rem;color:var(--basil);min-height:1.4em}
+</style>
+</head>
+
+<body>
+<header class="topbar"><div class="topbar-in"><a class="logo" href="https://talkwithfabio.com/"><span class="logo-mark" aria-hidden="true"></span>Talk with Fabio</a><a class="back-link" href="../">&larr; La mia aula</a></div></header>
+<div class="ribbon" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="sign">
+    <h1>Preposizioni al volo</h1>
+    <p>Le preposizioni non si imparano dalla tabella: si imparano dentro le frasi che diciamo tutti i giorni. Dal dentista, sul divano, in macchina, da tre anni, alle nove. Tre giochi, tutti a voce.</p>
+  </header>
+
+  <nav class="steps" role="tablist" aria-label="Giochi">
+    <button role="tab" aria-selected="true" data-p="p1"><span class="n">1</span>Al volo</button>
+    <button role="tab" aria-selected="false" data-p="p2"><span class="n">2</span>Sembra uguale</button>
+    <button role="tab" aria-selected="false" data-p="p3"><span class="n">3</span>Parole bomba</button>
+  </nav>
+
+  <!-- 1 · AL VOLO -->
+  <section class="phase active" id="p1">
+    <p class="lead">Ti faccio una domanda della vita di tutti i giorni. Rispondi subito, con una frase intera: la preposizione giusta deve uscire da sola. Se esce sbagliata, la carta torna fra tre.</p>
+    <div class="toolbar">
+      <div class="chips" id="cats"></div>
+      <div class="timer" id="t1"><button class="btn ghost" id="via1" type="button">Sfida: 2 minuti</button><output id="clock1">2:00</output></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="carta" id="carta1">
+          <p class="et" id="et1">dove</p>
+          <p class="q" id="q1"></p>
+          <div class="sv"><p class="ris" id="r1"></p><p class="nb" id="nb1"></p></div>
+        </div>
+        <div class="riga">
+          <button class="btn green grande" id="ok1" type="button">Giusta!</button>
+          <button class="btn giallo" id="ko1" type="button">Ancora</button>
+          <button class="btn ghost" id="sv1" type="button">Svela</button>
+          <button class="btn ghost" id="sk1" type="button">Salta</button>
+        </div>
+        <div class="punteggi">
+          <div class="verde"><span>giuste</span><b id="nOk">0</b></div>
+          <div class="giallo"><span>da rifare</span><b id="nKo">0</b></div>
+          <div><span>carte</span><b id="nTot">0</b></div>
+        </div>
+      </div>
+      <aside class="panel">
+        <h3>Come si gioca</h3>
+        <ul style="margin:0;padding-left:20px">
+          <li>leggo la domanda come in una chiacchierata vera</li>
+          <li>vale la frase intera: «Vado dal dentista», non «dal»</li>
+          <li>se sbaglia, prima le ripeto la frase come domanda («Vai al dentista?»), poi «Svela»</li>
+          <li>ogni tanto rilancio: «E tu da quanto...?», così deve usarla due volte</li>
+        </ul>
+        <h3 style="margin-top:16px">Le articolate</h3>
+        <table class="tab-art" aria-label="Preposizioni articolate">
+          <tr><th></th><th>il</th><th>lo</th><th>l'</th><th>la</th><th>i</th><th>gli</th><th>le</th></tr>
+          <tr><td>di</td><td>del</td><td>dello</td><td>dell'</td><td>della</td><td>dei</td><td>degli</td><td>delle</td></tr>
+          <tr><td>a</td><td>al</td><td>allo</td><td>all'</td><td>alla</td><td>ai</td><td>agli</td><td>alle</td></tr>
+          <tr><td>da</td><td>dal</td><td>dallo</td><td>dall'</td><td>dalla</td><td>dai</td><td>dagli</td><td>dalle</td></tr>
+          <tr><td>in</td><td>nel</td><td>nello</td><td>nell'</td><td>nella</td><td>nei</td><td>negli</td><td>nelle</td></tr>
+          <tr><td>su</td><td>sul</td><td>sullo</td><td>sull'</td><td>sulla</td><td>sui</td><td>sugli</td><td>sulle</td></tr>
+        </table>
+        <p class="mini">Con, per, tra e fra non si uniscono (col e coi si sentono, ma si scrive anche con il).</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2 · SEMBRA UGUALE -->
+  <section class="phase" id="p2">
+    <p class="lead">Due frasi quasi uguali, ma non vogliono dire la stessa cosa (o una delle due non si dice). Lei spiega la differenza a parole sue, poi fa una frase sua con tutte e due. Solo dopo, «Svela».</p>
+    <div class="carta" id="carta2">
+      <p class="et">qual è la differenza? <span id="pos2"></span></p>
+      <div class="coppia" id="cop2"></div>
+      <div class="sv"><p class="ris" id="r2"></p></div>
+    </div>
+    <div class="riga">
+      <button class="btn green grande" id="ok2" type="button">Spiegata!</button>
+      <button class="btn ghost" id="sv2" type="button">Svela</button>
+      <button class="btn ghost" id="nx2" type="button">Un'altra</button>
+      <span class="count" id="n2"></span>
+    </div>
+  </section>
+
+  <!-- 3 · PAROLE BOMBA -->
+  <section class="phase" id="p3">
+    <p class="lead">Lei racconta per due minuti senza fermarsi. Ogni 15 secondi cade una bomba: una preposizione da infilare subito nel racconto, in modo naturale. Se ce la fa, «Dentro!».</p>
+    <div class="toolbar">
+      <div class="chips" id="temi"></div>
+    </div>
+    <div class="grid2">
+      <div class="carta">
+        <p class="tema" id="tema"></p>
+        <p class="tema-en" id="temaSpunto"></p>
+        <div class="bomba-box"><span class="bomba" id="bomba">?</span></div>
+        <div class="barra"><i id="barra"></i></div>
+        <div class="riga" style="justify-content:center">
+          <button class="btn red grande" id="via3" type="button">Via: 2 minuti</button>
+          <button class="btn green" id="dentro" type="button" disabled>Dentro!</button>
+          <button class="btn ghost" id="cambia" type="button" disabled>Cambia bomba</button>
+          <div class="timer" style="margin-left:0"><output id="clock3">2:00</output></div>
+        </div>
+        <p class="stato" id="stato3" style="text-align:center"></p>
+      </div>
+      <aside class="panel">
+        <h3>Bombe</h3>
+        <div class="chips" id="tipoBombe">
+          <button type="button" data-b="art" aria-pressed="true">articolate</button>
+          <button type="button" data-b="tutte" aria-pressed="false">tutte</button>
+        </div>
+        <h3 style="margin-top:16px">Dentro <span class="count" id="nDentro">0</span></h3>
+        <p class="mini" style="margin-top:0">Record: <b id="rec3">0</b></p>
+        <ul style="margin:10px 0 0;padding-left:20px">
+          <li>non vale la frase staccata: la bomba deve stare dentro la storia</li>
+          <li>se la usa male, non premo e lascio correre il tempo</li>
+          <li>alla fine: quale bomba è stata la più difficile? Rifacciamo quella frase</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- APPUNTI -->
+  <div class="panel appunti">
+    <h3>Appunti della lezione</h3>
+    <textarea id="note" placeholder="Es. «sono in Roma» → sono a Roma · «studio da 2019» → studio dal 2019"></textarea>
+    <div class="riga">
+      <span class="salvato" id="salvato">Si salva da solo su questo computer.</span>
+      <button class="btn ghost" id="cancNote" type="button">Cancella gli appunti</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function evid(s){ return esc(s).replace(/\[([^\]]+)\]/g, "<b>$1</b>"); }
+  function mescola(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function orologio(s){ s = Math.max(0, s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  var CHIAVE = "icf-preposizioni-al-volo";
+  var mem = {note:"", rec:0};
+  try{ var m0 = JSON.parse(localStorage.getItem(CHIAVE) || "null"); if(m0 && typeof m0 === "object"){ for(var k in mem){ if(m0[k] !== undefined) mem[k] = m0[k]; } } }catch(e){}
+  function salva(){ try{ localStorage.setItem(CHIAVE, JSON.stringify(mem)); }catch(e){} }
+
+  /* linguette */
+  var tabs = document.querySelectorAll("nav.steps button");
+  Array.prototype.forEach.call(tabs, function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.setAttribute("aria-selected", String(x === b)); });
+      Array.prototype.forEach.call(document.querySelectorAll("section.phase"), function(s){ s.classList.toggle("active", s.id === b.dataset.p); });
+    });
+  });
+
+  /* ---------- 1. AL VOLO ---------- */
+  var CAT = {dove:"dove", quando:"quando", come:"come, con cosa", chi:"di chi, a chi, da chi", verbi:"verbo + preposizione"};
+  var CARTE = [
+    {c:"dove", q:"Dove vai quando hai mal di denti?", a:"Vado [dal] dentista.", n:"da + persona o professione: dal medico, dal parrucchiere, da Marco."},
+    {c:"dove", q:"Dove compri il pane?", a:"[Al] forno, [in] panetteria, [dal] fornaio.", n:"in + negozio in -ia (in farmacia, in libreria); da + la persona che lo vende."},
+    {c:"dove", q:"Dove lavori di solito?", a:"Lavoro [in] ufficio, oppure [da] casa.", n:"in ufficio, in banca, in fabbrica: luoghi abituali senza articolo."},
+    {c:"dove", q:"Dove hai messo le chiavi?", a:"[Sul] tavolo, [nella] borsa, [nel] cassetto.", n:"su = sopra, in = dentro. Qui l'articolo serve: è un posto preciso."},
+    {c:"dove", q:"Dove passi le vacanze di Natale?", a:"[In] montagna, [al] mare, [dai] miei.", n:"in montagna, in campagna, ma al mare, al lago. Dai miei = a casa dei miei genitori."},
+    {c:"dove", q:"Dove dormono i tuoi gatti?", a:"[Sul] divano, [sul] mio letto, [nella] cesta.", n:""},
+    {c:"dove", q:"Dove vai stasera?", a:"[Al] cinema, [a] teatro, [in] palestra, [da] un'amica.", n:"al cinema ma a teatro: si impara a coppie."},
+    {c:"dove", q:"Dove abiti, di preciso?", a:"Abito [a] + città, [in] via Garibaldi, [al] numero 12, [al] terzo piano.", n:"a + città, in + regione e nazione, in via, in piazza."},
+    {c:"dove", q:"Dov'eri ieri sera?", a:"Ero [a] casa, [da] mia sorella, [al] ristorante.", n:"a casa (la propria), da mia sorella (a casa sua)."},
+    {c:"dove", q:"Dove leggi le notizie?", a:"[Sul] giornale, [su] internet, le ascolto [alla] radio.", n:"sul giornale, sul sito, ma alla radio e in televisione."},
+    {c:"dove", q:"Dove hai visto l'ultimo film?", a:"[Al] cinema, [in] televisione, [su] una piattaforma.", n:""},
+    {c:"dove", q:"Dove si comprano i francobolli in Italia?", a:"[Dal] tabaccaio, [in] tabaccheria, [alla] posta.", n:""},
+    {c:"dove", q:"In quale paese vorresti vivere?", a:"[In] Islanda, [in] Canada, [negli] Stati Uniti, [nei] Paesi Bassi.", n:"nazioni al plurale: l'articolo serve. Negli Stati Uniti, nelle Filippine."},
+    {c:"dove", q:"Da dove vieni?", a:"Vengo [da] + città, [dalla] Germania, [dagli] Stati Uniti.", n:"da + città senza articolo, da + nazione con l'articolo."},
+    {c:"dove", q:"Dove fai la spesa?", a:"[Al] supermercato, [al] mercato, [in] un negozietto [sotto] casa.", n:"sotto casa, vicino a casa: espressioni fisse."},
+    {c:"dove", q:"Dove sei stata in vacanza l'ultima volta?", a:"Sono stata [in] Sicilia, [a] Palermo, [all']Elba, [in] Sardegna.", n:"isole grandi come regioni: in Sicilia; isole piccole come città: a Capri, all'Elba."},
+    {c:"quando", q:"Quando sei nata?", a:"[Nel] 1985, [a] maggio, [in] primavera. Il 3 maggio: niente preposizione!", n:"nel + anno, a o in + mese, il + data."},
+    {c:"quando", q:"Da quanto tempo studi italiano?", a:"Studio italiano [da] tre anni.", n:"presente + da: è cominciato e continua. In inglese qui c'è il present perfect, in italiano no."},
+    {c:"quando", q:"Quanto tempo sei stata in Islanda?", a:"Ci sono stata [per] dieci giorni.", n:"passato + per: un periodo chiuso."},
+    {c:"quando", q:"Quando torni in Italia?", a:"[Fra] due mesi, [a] giugno, [d']estate.", n:"fra / tra + tempo = da adesso in avanti (in inglese: in two months)."},
+    {c:"quando", q:"A che ora cominci a lavorare?", a:"[Alle] nove, [all']una, [a] mezzogiorno.", n:"alle + ora, ma all'una e a mezzogiorno, a mezzanotte."},
+    {c:"quando", q:"Quando fai sport?", a:"[La] mattina, [di] sera, [il] sabato, [nel] fine settimana.", n:"il sabato = ogni sabato; sabato = questo sabato."},
+    {c:"quando", q:"Che orario fai oggi?", a:"[Dalle] nove [alle] cinque, e poi [fino alle] sette.", n:""},
+    {c:"quando", q:"Quando hai conosciuto la tua migliore amica?", a:"[All']università, [a] scuola, [da] bambina.", n:"da bambina, da giovane: = quando ero bambina."},
+    {c:"quando", q:"In quanto tempo arrivi al lavoro?", a:"Ci metto venti minuti: arrivo [in] venti minuti.", n:"in + tempo = quanto ci vuole. Fra + tempo = quando comincia."},
+    {c:"quando", q:"Cosa fai il giorno di Natale?", a:"[A] Natale vado [dai] miei. [Per] Natale regalo libri.", n:"a Natale = quel giorno; per Natale = in occasione di."},
+    {c:"come", q:"Come vai al lavoro?", a:"[In] macchina, [in] bici, [a] piedi, [col] treno.", n:"in + mezzo, senza articolo. A piedi e a cavallo sono fissi."},
+    {c:"come", q:"Come paghi di solito?", a:"[Con la] carta o [in] contanti.", n:""},
+    {c:"come", q:"Come prendi il caffè?", a:"[Con lo] zucchero, [senza] zucchero, [al] vetro, [con] un po' di latte.", n:""},
+    {c:"come", q:"Di cosa è fatta la tua sciarpa?", a:"È [di] lana, [di] cotone, [di] seta.", n:"di + materiale, senza articolo."},
+    {c:"come", q:"Che pasta ti piace di più?", a:"La pasta [al] pomodoro, [alla] carbonara, [al] pesto.", n:"a + il condimento: alla carbonara, al ragù, alle vongole."},
+    {c:"come", q:"Scrivi meglio a mano o al computer?", a:"[A] mano. [Al] computer scrivo più veloce.", n:""},
+    {c:"come", q:"In che lingua pensi quando sei stanca?", a:"Penso [in] inglese, sogno [in] italiano.", n:""},
+    {c:"come", q:"Come hai saputo la notizia?", a:"L'ho letta [sul] giornale, l'ho sentita [alla] radio, me l'hanno detto [al] telefono.", n:""},
+    {c:"come", q:"A cosa serve questa tazza così grande?", a:"È una tazza [da] tè: la uso [per] la colazione.", n:"da + uso: tazza da tè, scarpe da ginnastica, macchina da scrivere."},
+    {c:"chi", q:"Di chi è quella macchina?", a:"È [di] Marco, [del] vicino, [della] mia vicina.", n:"di + nome senza articolo; con il possessivo l'articolo sì: della mia vicina."},
+    {c:"chi", q:"A chi hai regalato l'ultimo libro?", a:"[A] mia sorella, [al] mio collega, [ai] miei genitori.", n:"mia sorella senza articolo (famiglia, singolare), ma ai miei genitori (plurale)."},
+    {c:"chi", q:"Da chi hai imparato a cucinare?", a:"[Da] mia nonna. Ho imparato tutto [da] lei.", n:""},
+    {c:"chi", q:"Con chi vivi?", a:"Vivo [con] i miei gatti, [con] il mio compagno.", n:"coi miei gatti si dice, ma si scrive meglio con i."},
+    {c:"chi", q:"Di cosa parlate tu e le tue amiche?", a:"Parliamo [di] lavoro, [dei] film, [della] vita.", n:"parlare di + argomento; parlare con + persona."},
+    {c:"chi", q:"Per chi è quel regalo?", a:"È [per] mia madre. Non è [per] te!", n:""},
+    {c:"verbi", q:"A cosa giochi?", a:"Gioco [a] carte, [a] tennis, [ai] videogiochi.", n:"giocare a + gioco. Suonare il pianoforte: niente preposizione."},
+    {c:"verbi", q:"Di cosa hai paura?", a:"Ho paura [dei] ragni, [del] buio, [di] volare.", n:"aver paura di + nome o infinito."},
+    {c:"verbi", q:"Cosa hai cominciato a fare quest'anno?", a:"Ho cominciato [a] + infinito: ho cominciato a correre.", n:"cominciare a, imparare a, aiutare a, provare a."},
+    {c:"verbi", q:"Cosa hai deciso di fare per Natale?", a:"Ho deciso [di] + infinito: ho deciso di restare a casa.", n:"decidere di, finire di, smettere di, cercare di."},
+    {c:"verbi", q:"Di quale paese ti sei innamorata?", a:"Mi sono innamorata [dell']Islanda.", n:"innamorarsi di. In inglese: in love WITH."},
+    {c:"verbi", q:"Su chi puoi contare sempre?", a:"Conto [sui] miei amici, [su] mia sorella.", n:"contare su. Dipendere da: dipende [da] te."},
+    {c:"verbi", q:"Di cosa ti occupi al lavoro?", a:"Mi occupo [di] + attività: della contabilità, dei clienti.", n:""},
+    {c:"verbi", q:"In cosa sei brava?", a:"Sono brava [in] cucina, sono brava [a] disegnare.", n:"bravo in + materia, bravo a + infinito."},
+    {c:"verbi", q:"Con chi ti arrabbi più spesso?", a:"Mi arrabbio [con] mio fratello, [col] traffico.", n:"arrabbiarsi con qualcuno, per qualcosa."},
+    {c:"verbi", q:"A cosa pensi prima di dormire?", a:"Penso [al] lavoro, [ai] gatti, [a] domani.", n:"pensare a = la testa va lì. Pensare di = opinione o progetto: penso di partire."}
+  ];
+  var cat1 = "tutte", mazzo1 = [], ora1 = null, ritorni = [], stat = {ok:0, ko:0, tot:0}, t1 = null, fine1 = 0;
+  $("cats").innerHTML = '<button type="button" data-c="tutte" aria-pressed="true">tutte</button>' +
+    Object.keys(CAT).map(function(k){ return '<button type="button" data-c="' + k + '" aria-pressed="false">' + esc(CAT[k]) + '</button>'; }).join("");
+  Array.prototype.forEach.call($("cats").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      cat1 = b.dataset.c; mazzo1 = []; ritorni = [];
+      Array.prototype.forEach.call($("cats").querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      prossima1();
+    });
+  });
+  function prossima1(){
+    var dovuta = null;
+    for(var i = 0; i < ritorni.length; i++){ ritorni[i].fra--; if(ritorni[i].fra <= 0 && !dovuta){ dovuta = ritorni[i]; } }
+    if(dovuta){ ritorni.splice(ritorni.indexOf(dovuta), 1); ora1 = dovuta.carta; }
+    else {
+      if(!mazzo1.length) mazzo1 = mescola(CARTE.filter(function(x){ return cat1 === "tutte" || x.c === cat1; }));
+      ora1 = mazzo1.shift();
+    }
+    $("carta1").classList.remove("aperta");
+    $("et1").textContent = CAT[ora1.c] + (dovuta ? " · di nuovo" : "");
+    $("q1").textContent = ora1.q;
+    $("r1").innerHTML = evid(ora1.a);
+    $("nb1").textContent = ora1.n || "";
+  }
+  function conta(){ $("nOk").textContent = stat.ok; $("nKo").textContent = stat.ko; $("nTot").textContent = stat.tot; }
+  $("ok1").addEventListener("click", function(){ stat.ok++; stat.tot++; conta(); prossima1(); });
+  $("ko1").addEventListener("click", function(){ stat.ko++; stat.tot++; ritorni.push({carta:ora1, fra:3}); conta(); $("carta1").classList.add("aperta"); setTimeout(prossima1, 2600); });
+  $("sv1").addEventListener("click", function(){ $("carta1").classList.toggle("aperta"); });
+  $("sk1").addEventListener("click", prossima1);
+  $("via1").addEventListener("click", function(){
+    stat = {ok:0, ko:0, tot:0}; conta();
+    fine1 = Date.now() + 120000; $("t1").classList.remove("zero"); $("via1").disabled = true;
+    clearInterval(t1);
+    t1 = setInterval(function(){
+      var r = Math.ceil((fine1 - Date.now()) / 1000);
+      $("clock1").textContent = orologio(r);
+      if(r <= 0){ clearInterval(t1); $("t1").classList.add("zero"); $("via1").disabled = false; $("via1").textContent = "Di nuovo: 2 minuti"; }
+    }, 250);
+    prossima1();
+  });
+  prossima1();
+
+  /* ---------- 2. SEMBRA UGUALE ---------- */
+  var COPPIE = [
+    {a:"Vado [in] macchina.", b:"Vado [con la] macchina.", s:"In macchina è il mezzo, in generale. Con la macchina indica una macchina precisa: con la macchina di Luca, con la mia macchina nuova."},
+    {a:"Sono [a] casa.", b:"Sono [in] casa.", s:"A casa = at home, il posto dove vivo. In casa = dentro l'edificio, non in giardino o sul balcone."},
+    {a:"Vado [da] Marco.", b:"Vado [con] Marco.", s:"Da Marco = a casa sua o dove sta lui. Con Marco = insieme a lui, magari andiamo al cinema."},
+    {a:"[D']estate vado al mare.", b:"[L']estate scorsa sono andata al mare.", s:"D'estate e in estate = in generale, ogni estate. L'estate scorsa, quest'estate = un'estate precisa."},
+    {a:"[Di] sera leggo.", b:"[Stasera] leggo.", s:"Di sera e la sera = abitudine. Stasera = questa sera, una volta sola."},
+    {a:"Parto [fra] due ore.", b:"Aspetto [da] due ore.", s:"Fra due ore = nel futuro, da adesso. Da due ore = è cominciato due ore fa e continua. E per due ore = durata chiusa: ho aspettato per due ore."},
+    {a:"Abito [in] centro.", b:"Il tavolo è [al] centro della stanza.", s:"In centro = nel centro città. Al centro = nel mezzo di qualcosa."},
+    {a:"Vado [in] banca.", b:"Vado [alla] banca di via Roma.", s:"In banca, in farmacia, in ufficio: luogo abituale, senza articolo. Con un'informazione in più l'articolo torna: alla banca di via Roma, nella farmacia sotto casa."},
+    {a:"Studio italiano [da] tre anni.", b:"Ho studiato italiano [per] tre anni.", s:"Presente + da: lo studio ancora. Passato + per: ho studiato e poi ho smesso. L'inglese usa lo stesso tempo, l'italiano no."},
+    {a:"Parlo [di] Marco.", b:"Parlo [con] Marco.", s:"Di Marco = Marco è l'argomento. Con Marco = Marco è la persona con cui parlo."},
+    {a:"Sono [in] Sicilia.", b:"Sono [a] Capri.", s:"Isole grandi come regioni: in Sicilia, in Sardegna. Isole piccole come città: a Capri, a Ischia, all'Elba."},
+    {a:"Vivo [negli] Stati Uniti.", b:"Vivo [in] Canada.", s:"Nazioni al singolare: in Canada, in Italia. Al plurale serve l'articolo: negli Stati Uniti, nei Paesi Bassi, nelle Filippine."},
+    {a:"Un bicchiere [di] vino.", b:"Un bicchiere [da] vino.", s:"Di vino = pieno di vino, il contenuto. Da vino = fatto per il vino, l'uso: può essere vuoto."},
+    {a:"Esco [di] casa alle otto.", b:"Esco [dall']ufficio alle sei.", s:"Uscire di casa è un'espressione fissa, senza articolo. Con gli altri luoghi torna da + articolo: dall'ufficio, dalla palestra."},
+    {a:"Penso [a] te.", b:"Penso [di] partire.", s:"Pensare a = la testa va a qualcuno o qualcosa. Pensare di = un progetto (penso di partire) o un'opinione (cosa pensi di lui?)."},
+    {a:"Viaggio [in] treno.", b:"Ho lasciato la giacca [sul] treno.", s:"In treno = il mezzo. Sul treno = a bordo, il posto fisico: ci sono salita, ci ho dimenticato qualcosa."},
+    {a:"È [per] te.", b:"È [da] te.", s:"Per te = è il tuo regalo, è destinato a te. Da te = è a casa tua, oppure dipende da te."},
+    {a:"[Tra] le nove e le dieci.", b:"[Dalle] nove [alle] dieci.", s:"Tra le nove e le dieci = in un momento di quell'ora (arrivo tra le nove e le dieci). Dalle nove alle dieci = per tutta l'ora (lavoro dalle nove alle dieci)."}
+  ];
+  var mazzo2 = [], ora2 = null, fatte2 = 0;
+  function prossima2(){
+    if(!mazzo2.length) mazzo2 = mescola(COPPIE);
+    ora2 = mazzo2.shift();
+    $("carta2").classList.remove("aperta");
+    var ord = Math.random() < .5 ? [ora2.a, ora2.b] : [ora2.b, ora2.a];
+    $("cop2").innerHTML = ord.map(function(f){ return "<p>" + evid(f) + "</p>"; }).join("");
+    $("r2").textContent = ora2.s;
+    $("pos2").textContent = "· " + (COPPIE.length - mazzo2.length) + " di " + COPPIE.length;
+  }
+  $("ok2").addEventListener("click", function(){ fatte2++; $("n2").textContent = fatte2 + " spiegate"; prossima2(); });
+  $("sv2").addEventListener("click", function(){ $("carta2").classList.toggle("aperta"); });
+  $("nx2").addEventListener("click", prossima2);
+  prossima2();
+
+  /* ---------- 3. PAROLE BOMBA ---------- */
+  var TEMI = [
+    {t:"Una settimana sulla stazione spaziale", s:"Dove dormi, cosa mangi, cosa vedi dal finestrino, chi ti manca."},
+    {t:"La giornata segreta dei miei gatti", s:"Cosa fanno quando esci di casa? Dove si nascondono? Chi comanda?"},
+    {t:"Il viaggio in Islanda", s:"Da dove sei partita, dove hai dormito, cosa hai visto, cosa è andato storto."},
+    {t:"Il mio trasloco su Marte", s:"Cosa porti, cosa lasci, con chi parti, dove metti le cose nella casa nuova."},
+    {t:"Natale a casa mia", s:"Dove, con chi, cosa si mangia, chi litiga con chi."},
+    {t:"La mia giornata perfetta", s:"Dalla mattina alla sera: dove vai, con chi, a che ora."},
+    {t:"Il peggior viaggio della mia vita", s:"Treni persi, valigie sbagliate, alberghi orribili."},
+    {t:"Una cena con tre persone famose", s:"Chi inviti, dove li porti, di cosa parlate, chi paga."}
+  ];
+  var ART = ["del","dello","della","dei","degli","delle","al","allo","alla","ai","agli","alle","dal","dalla","dai","dagli","dalle","nel","nello","nella","nei","negli","nelle","sul","sulla","sui","sugli","sulle","all'","dall'","nell'","sull'","dell'"];
+  var SEMP = ["di","a","da","in","con","su","per","tra","fra"];
+  var tipoB = "art", tema3 = 0, t3 = null, fine3 = 0, prossimaB = 0, dentro = 0, gioca3 = false;
+  $("rec3").textContent = mem.rec || 0;
+  $("temi").innerHTML = TEMI.map(function(x, i){ return '<button type="button" data-t="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(x.t) + '</button>'; }).join("");
+  function mostraTema(){ $("tema").textContent = TEMI[tema3].t; $("temaSpunto").textContent = TEMI[tema3].s; }
+  Array.prototype.forEach.call($("temi").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      tema3 = +b.dataset.t;
+      Array.prototype.forEach.call($("temi").querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      mostraTema();
+    });
+  });
+  Array.prototype.forEach.call($("tipoBombe").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      tipoB = b.dataset.b;
+      Array.prototype.forEach.call($("tipoBombe").querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+  var ultima = "";
+  function nuovaBomba(){
+    var lista = tipoB === "art" ? ART : ART.concat(SEMP, SEMP);
+    var b; do { b = lista[Math.floor(Math.random() * lista.length)]; } while(b === ultima);
+    ultima = b;
+    $("bomba").textContent = b;
+    $("bomba").classList.add("pop"); setTimeout(function(){ $("bomba").classList.remove("pop"); }, 220);
+    prossimaB = Date.now() + 15000;
+  }
+  function fine(){
+    clearInterval(t3); gioca3 = false;
+    $("dentro").disabled = true; $("cambia").disabled = true; $("via3").disabled = false; $("via3").textContent = "Di nuovo: 2 minuti";
+    var nuovo = dentro > (mem.rec || 0);
+    if(nuovo){ mem.rec = dentro; salva(); $("rec3").textContent = dentro; }
+    $("stato3").textContent = "Tempo! " + dentro + " bombe dentro." + (nuovo ? " Nuovo record!" : "");
+    $("barra").style.width = "100%";
+  }
+  $("via3").addEventListener("click", function(){
+    dentro = 0; $("nDentro").textContent = 0; $("stato3").textContent = "";
+    gioca3 = true; fine3 = Date.now() + 120000;
+    $("dentro").disabled = false; $("cambia").disabled = false; $("via3").disabled = true;
+    nuovaBomba();
+    clearInterval(t3);
+    t3 = setInterval(function(){
+      var r = Math.ceil((fine3 - Date.now()) / 1000);
+      $("clock3").textContent = orologio(r);
+      $("barra").style.width = Math.min(100, (120 - Math.max(0, (fine3 - Date.now()) / 1000)) / 120 * 100) + "%";
+      if(r <= 0){ fine(); return; }
+      if(Date.now() >= prossimaB) nuovaBomba();
+    }, 200);
+  });
+  $("dentro").addEventListener("click", function(){ if(!gioca3) return; dentro++; $("nDentro").textContent = dentro; nuovaBomba(); });
+  $("cambia").addEventListener("click", function(){ if(gioca3) nuovaBomba(); });
+  mostraTema();
+
+  /* ---------- appunti ---------- */
+  $("note").value = mem.note || "";
+  var tn = null;
+  $("note").addEventListener("input", function(){
+    mem.note = $("note").value; clearTimeout(tn);
+    tn = setTimeout(function(){ salva(); $("salvato").textContent = "Salvato."; }, 400);
+  });
+  window.addEventListener("pagehide", salva);
+  $("cancNote").addEventListener("click", function(){
+    if(!$("note").value || window.confirm("Cancello gli appunti di questa lezione?")){ mem.note = ""; $("note").value = ""; salva(); }
+  });
+})();
+</script>
+</body>
+</html>
