@@ -149,7 +149,7 @@ var SALDI = {
       { quando: "2026-12-04T09:30:00+01:00", fine: "2026-12-04T10:20:00+01:00", gestisci: "https://cal.com/booking/fkbxvVwwt5MQ1QDhnxPhuY?changes=true" },
       { quando: "2026-12-07T09:00:00+01:00", fine: "2026-12-07T09:50:00+01:00", gestisci: "https://cal.com/booking/hutYXqUi6L2U1pGXGMa8qw?changes=true" }
     ],
-    promemoria: "Per Fabio: Rafaela prenota con due indirizzi, uno con una enne e uno con due. Vanno tenuti tutti e due in mail-studenti.json, se no metà delle sue lezioni non viene contata."
+    promemoria: "Per Fabio: Rafaela prenota con tre indirizzi diversi, scritti ogni volta un po' diversamente. Sono tutti registrati: due in mail-studenti.json e il terzo nel segreto MAIL_STUDENTI_EXTRA su GitHub, quindi adesso le sue lezioni vengono contate tutte."
   },
 
   "kristina-xix": {
