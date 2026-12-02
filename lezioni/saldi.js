@@ -186,11 +186,17 @@ var SALDI = {
     pacchetto: 4,
     inizio: "2026-11-09",
     fatte_prima: 0,
-    fatte: 0,
-    prenotate: 0,
-    rimaste: 4,
-    passate: [],
-    prossime: []
+    fatte: 1,
+    prenotate: 3,
+    rimaste: 0,
+    passate: [
+      "2026-11-26T11:00:00+01:00"
+    ],
+    prossime: [
+      { quando: "2026-12-03T11:00:00+01:00", fine: "2026-12-03T11:50:00+01:00", gestisci: "https://cal.com/booking/qYxB5rXdk7Yg3TXx1Rv4M1?changes=true" },
+      { quando: "2026-12-10T11:00:00+01:00", fine: "2026-12-10T11:50:00+01:00", gestisci: "https://cal.com/booking/gX8VqJERhRTDm8s25G2W3Y?changes=true" },
+      { quando: "2026-12-18T10:00:00+01:00", fine: "2026-12-18T10:50:00+01:00", gestisci: "https://cal.com/booking/odC4TZwuwAoestt7Z1yvJh?changes=true" }
+    ]
   },
 
   "ellie-3mw": {
