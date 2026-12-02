@@ -53,6 +53,7 @@ jobs:
           node-version: "20"
 
       - name: Conta le lezioni sul calendario
+        id: conta
         env:
           GCAL_SA_KEY: ${{ secrets.GCAL_SA_KEY }}
           MAIL_STUDENTI: ${{ secrets.MAIL_STUDENTI }}
@@ -80,3 +81,15 @@ jobs:
           git add lezioni/saldi.js
           git commit -m "Saldi lezioni aggiornati dal calendario"
           git push
+
+      # Se il conteggio ha saltato qualcuno, o se qualcuno ha in pagina una
+      # lezione prenotata che e gia passata, il suo saldo e fermo. Il file
+      # viene comunque pubblicato per gli altri, ma il workflow finisce in
+      # rosso: cosi arriva la mail di GitHub e non resta fermo per settimane.
+      - name: Qualcuno e rimasto indietro
+        if: steps.conta.outputs.attenzione == '1'
+        run: |
+          echo "Il conteggio ha saltato almeno uno studente. Guarda il" >&2
+          echo "riepilogo qui sopra e, se i numeri sono giusti, rilancia" >&2
+          echo "questo workflow con l'opzione forza." >&2
+          exit 1
