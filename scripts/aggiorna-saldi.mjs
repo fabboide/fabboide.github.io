@@ -13,6 +13,8 @@
                      condiviso con la sua mail ("vedere tutti i dettagli")
      MAIL_STUDENTI   il contenuto di mail-studenti.json: codice dello
                      studente -> la sua mail, o la lista delle sue mail
+     MAIL_STUDENTI_EXTRA  facoltativo, stessa forma: indirizzi in piu
+                     (secondari o scritti male) da sommare ai primi
      CALENDAR_ID     opzionale, default boccuzzifabio@gmail.com
      FORZA           "true" per pubblicare anche i salti sospetti
 
@@ -186,6 +188,15 @@ function oraDiRoma() {
 
 async function main() {
   const mails = JSON.parse(process.env.MAIL_STUDENTI || "{}");
+
+  /* Indirizzi in piu: quelli secondari e quelli sbagliati di una
+     lettera con cui uno studente a volte prenota. Stanno in un
+     segreto a parte (MAIL_STUDENTI_EXTRA) cosi se ne aggiunge uno
+     senza dover riscrivere tutta la lista principale. */
+  const extra = JSON.parse(process.env.MAIL_STUDENTI_EXTRA || "{}");
+  for (const codice of Object.keys(extra)) {
+    mails[codice] = [].concat(mails[codice] || [], extra[codice] || []);
+  }
   const testo = readFileSync(FILE_SALDI, "utf8");
   const { intestazione, saldi } = leggiSaldi(testo);
 
