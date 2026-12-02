@@ -57,6 +57,7 @@ jobs:
         env:
           GCAL_SA_KEY: ${{ secrets.GCAL_SA_KEY }}
           MAIL_STUDENTI: ${{ secrets.MAIL_STUDENTI }}
+          MAIL_STUDENTI_EXTRA: ${{ secrets.MAIL_STUDENTI_EXTRA }}
           FORZA: ${{ inputs.forza }}
         run: node scripts/aggiorna-saldi.mjs
 
