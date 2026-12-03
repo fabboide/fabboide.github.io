@@ -9,7 +9,7 @@
    File pubblico: niente mail, niente cognomi, niente note private.
    =================================================================== */
 
-var PIANO_AGGIORNATO = "2 dicembre 2026, 05:58";
+var PIANO_AGGIORNATO = "3 dicembre 2026, 05:52";
 
 var PIANO = {
 
@@ -241,86 +241,80 @@ var PIANO = {
 
   "igor-nch": {
     "nome": "Igor",
-    "aggiornato": "2 novembre 2026",
+    "aggiornato": "2 dicembre 2026",
     "ultima": {
-      "quando": "2026-11-02T11:00:00+01:00",
+      "quando": "2026-12-02T13:30:00+01:00",
       "fatto": [
-        "Conversazione: la vacanza a Cipro"
+        "I verbi pronominali: farcela, andarsene",
+        "L'esercizio 10 del B1"
       ]
     },
     "prossima": {
-      "quando": "2026-11-09T11:00:00+01:00",
-      "obiettivo": "Raccontare la vacanza al passato, adesso che sei tornato: passato prossimo e imperfetto insieme.",
+      "quando": "",
+      "obiettivo": "Parlare della criminalità e degli altri due temi che porti tu, riusando i verbi pronominali di oggi dentro la conversazione.",
       "attivita": [
         {
-          "titolo": "Il ritorno",
+          "titolo": "I tuoi tre temi",
           "href": "",
-          "nota": "Cipro e Polonia a confronto: più caldo di, meno caro di"
+          "nota": "Criminalità e gli altri due: mandameli prima della lezione"
         },
         {
-          "titolo": "Il Compressore: la vacanza a Cipro",
+          "titolo": "Il Processo",
           "href": "",
-          "nota": "Lo stesso racconto in 90, 60 e 40 secondi"
+          "nota": "Accuse da smontare parlando. Lo facciamo insieme"
         },
         {
-          "titolo": "Conversazione",
+          "titolo": "Ce la faccio, me ne vado",
           "href": "",
-          "nota": "La cosa più bella del viaggio, un imprevisto, un consiglio per chi ci va"
-        },
-        {
-          "titolo": "Questa domenica, Olly",
-          "href": "",
-          "nota": "Dalla seconda strofa alla fine"
+          "nota": "Te li chiedo mentre parli, non come esercizio"
         }
       ]
     },
     "compiti": [
       {
-        "titolo": "Passato prossimo",
-        "href": "https://talkwithfabio.com/esercizi/passato-prossimo/",
-        "nota": "Essere o avere? Per raccontare il viaggio"
-      },
-      {
-        "titolo": "Prepositions, simple and articulated",
-        "href": "https://talkwithfabio.com/esercizi/preposizioni/",
-        "nota": "A Cipro, in Polonia, al mare"
+        "titolo": "Due pronomi insieme",
+        "href": "https://talkwithfabio.com/esercizi/pronomi-combinati/",
+        "nota": "La sezione «Le formule di tutti i giorni»: averci, farcela, andarsene. Dieci minuti"
       }
     ]
   },
 
   "igork-t7n": {
     "nome": "Igor",
-    "aggiornato": "27 ottobre 2026",
+    "aggiornato": "2 dicembre 2026",
     "ultima": {
-      "quando": "2026-10-21T10:30:00+02:00",
+      "quando": "2026-12-02T13:30:00+01:00",
       "fatto": [
-        "Verbs review",
-        "Free conversation: Italian music and your kitchen",
-        "Harry Potter",
-        "First fluency exercise"
+        "I verbi pronominali: farcela, andarsene",
+        "L'esercizio 10 del B1"
       ]
     },
     "prossima": {
-      "quando": "2026-10-27T10:30:00+01:00",
-      "obiettivo": "A whole lesson on fluency. Keep talking without stopping: communication first, perfect grammar second.",
+      "quando": "",
+      "obiettivo": "Parlare della criminalità e degli altri due temi che porti tu, riusando i verbi pronominali di oggi dentro la conversazione.",
       "attivita": [
         {
-          "titolo": "Fluency: the three workouts",
+          "titolo": "I tuoi tre temi",
           "href": "",
-          "nota": "We do this one together"
+          "nota": "Criminalità e gli altri due: mandameli prima della lezione"
         },
         {
-          "titolo": "Fewer pauses, longer turns",
+          "titolo": "Il Processo",
           "href": "",
-          "nota": "Short rounds, you speak, I keep the time"
+          "nota": "Accuse da smontare parlando. Lo facciamo insieme"
+        },
+        {
+          "titolo": "Ce la faccio, me ne vado",
+          "href": "",
+          "nota": "Te li chiedo mentre parli, non come esercizio"
         }
       ]
     },
     "compiti": [
       {
-        "titolo": "Ready-made phrases, out loud",
-        "href": "https://talkwithfabio.com/esercizi/prime-frasi/",
-        "nota": "The fastest way to stop pausing: have the phrase ready before you need it"
+        "titolo": "Due pronomi insieme",
+        "href": "https://talkwithfabio.com/esercizi/pronomi-combinati/",
+        "nota": "La sezione «Le formule di tutti i giorni»: averci, farcela, andarsene. Dieci minuti"
       }
     ]
   },
