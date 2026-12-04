@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "3 dicembre 2026, 04:48";
+var SALDI_AGGIORNATO = "4 dicembre 2026, 06:12";
 
 var SALDI = {
 
@@ -98,9 +98,9 @@ var SALDI = {
     pacchetto: 20,
     inizio: "2026-08-26",
     fatte_prima: 0,
-    fatte: 13,
-    prenotate: 1,
-    rimaste: 6,
+    fatte: 14,
+    prenotate: 3,
+    rimaste: 3,
     passate: [
       "2026-08-26T12:00:00+02:00",
       "2026-09-01T12:00:00+02:00",
@@ -114,10 +114,13 @@ var SALDI = {
       "2026-11-03T11:30:00+01:00",
       "2026-11-10T12:00:00+01:00",
       "2026-11-16T18:00:00+01:00",
-      "2026-11-26T10:00:00+01:00"
+      "2026-11-26T10:00:00+01:00",
+      "2026-12-03T15:00:00+01:00"
     ],
     prossime: [
-      { quando: "2026-12-03T15:00:00+01:00", fine: "2026-12-03T15:50:00+01:00", gestisci: "https://cal.com/booking/a2TydjAQcBPjks9fDZgnPi?changes=true" }
+      { quando: "2026-12-10T17:00:00+01:00", fine: "2026-12-10T17:50:00+01:00", gestisci: "https://cal.com/booking/judStaVsjLqnbLM4HnhDK4?changes=true" },
+      { quando: "2026-12-17T17:00:00+01:00", fine: "2026-12-17T17:50:00+01:00", gestisci: "https://cal.com/booking/1BQZyd6ris6ZEbA85F33RA?changes=true" },
+      { quando: "2026-12-23T18:00:00+01:00", fine: "2026-12-23T18:50:00+01:00", gestisci: "https://cal.com/booking/4LTPEz2UMwssouGw94Bv3g?changes=true" }
     ]
   },
 
@@ -126,8 +129,8 @@ var SALDI = {
     pacchetto: 46,
     inizio: "2026-09-15",
     fatte_prima: 0,
-    fatte: 13,
-    prenotate: 3,
+    fatte: 14,
+    prenotate: 2,
     rimaste: 30,
     passate: [
       "2026-09-21T14:00:00+02:00",
@@ -142,10 +145,10 @@ var SALDI = {
       "2026-11-27T09:30:00+01:00",
       "2026-11-30T09:00:00+01:00",
       "2026-12-01T09:30:00+01:00",
-      "2026-12-02T10:00:00+01:00"
+      "2026-12-02T10:00:00+01:00",
+      "2026-12-03T09:30:00+01:00"
     ],
     prossime: [
-      { quando: "2026-12-03T09:30:00+01:00", fine: "2026-12-03T10:20:00+01:00", gestisci: "https://cal.com/booking/sapq6994UgMctKtjh4RvUY?changes=true" },
       { quando: "2026-12-04T09:30:00+01:00", fine: "2026-12-04T10:20:00+01:00", gestisci: "https://cal.com/booking/fkbxvVwwt5MQ1QDhnxPhuY?changes=true" },
       { quando: "2026-12-07T09:00:00+01:00", fine: "2026-12-07T09:50:00+01:00", gestisci: "https://cal.com/booking/hutYXqUi6L2U1pGXGMa8qw?changes=true" }
     ],
@@ -187,14 +190,14 @@ var SALDI = {
     pacchetto: 4,
     inizio: "2026-11-09",
     fatte_prima: 0,
-    fatte: 1,
-    prenotate: 3,
+    fatte: 2,
+    prenotate: 2,
     rimaste: 0,
     passate: [
-      "2026-11-26T11:00:00+01:00"
+      "2026-11-26T11:00:00+01:00",
+      "2026-12-03T11:00:00+01:00"
     ],
     prossime: [
-      { quando: "2026-12-03T11:00:00+01:00", fine: "2026-12-03T11:50:00+01:00", gestisci: "https://cal.com/booking/qYxB5rXdk7Yg3TXx1Rv4M1?changes=true" },
       { quando: "2026-12-10T11:00:00+01:00", fine: "2026-12-10T11:50:00+01:00", gestisci: "https://cal.com/booking/gX8VqJERhRTDm8s25G2W3Y?changes=true" },
       { quando: "2026-12-18T10:00:00+01:00", fine: "2026-12-18T10:50:00+01:00", gestisci: "https://cal.com/booking/odC4TZwuwAoestt7Z1yvJh?changes=true" }
     ]
