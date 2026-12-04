@@ -9,7 +9,7 @@
    File pubblico: niente mail, niente cognomi, niente note private.
    =================================================================== */
 
-var PIANO_AGGIORNATO = "3 dicembre 2026, 05:52";
+var PIANO_AGGIORNATO = "4 dicembre 2026, 06:52";
 
 var PIANO = {
 
@@ -652,22 +652,22 @@ var PIANO = {
 
   "sophie-6zk": {
     "nome": "Sophie",
-    "aggiornato": "26 novembre 2026",
+    "aggiornato": "3 dicembre 2026",
     "ultima": {
-      "quando": "2026-11-26T10:00:00+01:00",
+      "quando": "2026-12-03T15:00:00+01:00",
       "fatto": [
-        "Un filmetto: raccontare e consigliare un film",
-        "Il treno ha fischiato: fino a «Non avevo veduto mai un uomo vivere come Belluca»"
+        "Non è che per caso...? Chiedere con garbo",
+        "Il treno ha fischiato: la casa di Belluca, fino a «Zuffe furibonde»"
       ]
     },
     "prossima": {
-      "quando": "2026-11-30T17:00:00+01:00",
-      "obiettivo": "Tre parti: ripasso di Un filmetto, altri verbi con la sorpresa, e Pirandello da dove ci siamo fermati.",
+      "quando": "",
+      "obiettivo": "Tre parti: il ripasso delle prime sei lezioni, altri verbi con la sorpresa, e Pirandello da «Zuffe furibonde».",
       "attivita": [
         {
-          "titolo": "Ripasso: Un filmetto",
+          "titolo": "Il ripasso del primo modulo",
           "href": "",
-          "nota": "E i compiti nell'area studenti"
+          "nota": "Tutto quello che abbiamo fatto finora, in una lezione"
         },
         {
           "titolo": "Verbi con la sorpresa",
@@ -677,15 +677,15 @@ var PIANO = {
         {
           "titolo": "Il treno ha fischiato",
           "href": "",
-          "nota": "Da «Non avevo veduto mai un uomo vivere come Belluca»"
+          "nota": "Da «Zuffe furibonde» alla notte del fischio"
         }
       ]
     },
     "compiti": [
       {
-        "titolo": "I compiti di Un filmetto",
+        "titolo": "I compiti nell'area studenti",
         "href": "",
-        "nota": "Nell'area studenti che ti ha mandato Fabio"
+        "nota": "Quelli che ti ha mandato Fabio"
       },
       {
         "titolo": "Rileggere «Il treno ha fischiato»",
