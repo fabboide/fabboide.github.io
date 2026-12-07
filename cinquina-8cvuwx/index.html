@@ -144,7 +144,30 @@ input.t:focus{border-color:var(--ink)}
 .banner.lose{background:var(--ink)}
 .banner small{display:block;font-weight:500;font-size:.9rem;opacity:.85}
 a.def{color:var(--verde);font-family:var(--display);font-weight:600}
+[hidden]{display:none!important}
+.top-right{color:var(--verde)}
 .playing .foot{display:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#C9C3B3;display:inline-block;margin-right:8px;flex:none}
+.dot.on{background:var(--verde);box-shadow:0 0 0 3px rgba(46,94,78,.18)}
+.players li{align-items:center}
+.players .who{display:flex;align-items:center;min-width:0}
+.players .st{color:var(--ink-soft);font-size:.92rem;text-align:right}
+.status{font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--ink-soft);margin:0 0 12px}
+.status.live{color:var(--verde)}
+.opp{width:100%;max-width:560px;margin:0 auto;padding:8px 16px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.opp:empty{display:none}
+.opp::-webkit-scrollbar{display:none}
+.oc{flex:none;display:flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;padding:6px 10px}
+.oc b{font-family:var(--display);font-size:.85rem;display:block;line-height:1.1;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc span{font-size:.78rem;color:var(--ink-soft);display:block;line-height:1.2}
+.oc.won{border-color:var(--verde)} .oc.won span{color:var(--verde);font-weight:600}
+.oc .mini{grid-template-columns:repeat(5,6px);gap:1px;margin:0}
+.oc .mini i{width:6px;height:6px;border-radius:1px}
+.mini i.e{background:transparent;outline:1px solid var(--rule);outline-offset:-1px}
+.live-game{--tile:min(58px, 15vw, calc((100dvh - 390px) / 6.5))}
+.next{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--saffron);color:var(--ink);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-family:var(--display);font-weight:700}
+.next button{border:0;border-radius:10px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;padding:9px 14px}
+.count small{display:block;text-align:center;font-family:var(--display);font-weight:600;font-size:1.1rem;color:var(--ink-soft);margin-top:-10px}
 .foot{text-align:center;font-size:.8rem;color:var(--ink-soft);padding:6px 0 20px}
 
 @media (min-width:600px){ .wrap{padding-top:8px} }
@@ -198,7 +221,8 @@ a.def{color:var(--verde);font-family:var(--display);font-weight:600}
           <li><span class="ex"><i style="background:var(--saffron)">A</i></span> lettera giusta ma al posto sbagliato.</li>
           <li><span class="ex"><i style="background:var(--grigio)">R</i></span> la lettera non c'è (o non ce ne sono altre).</li>
           <li>Accenti non servono: <i>citta</i> vale come <i>città</i>.</li>
-          <li>Il cronometro parte quando premi <b>Gioca</b> e non si ferma se ricarichi la pagina.</li>
+          <li>Si gioca in diretta: chi è nella stanza parte insieme quando qualcuno preme <b>Via</b>, e la classifica si aggiorna da sola su tutti i telefoni.</li>
+          <li>Chi arriva a partita iniziata gioca lo stesso, col suo cronometro.</li>
           <li>Classifica: prima chi l'ha trovata, poi meno tentativi, poi meno tempo.</li>
         </ul>
       </details>
@@ -213,9 +237,9 @@ a.def{color:var(--verde);font-family:var(--display);font-weight:600}
       <p style="margin:0 0 18px"><span class="chip" id="lobbyDiff"></span></p>
 
       <div class="card" id="lobbyOthers" hidden>
-        <h2>Hanno già giocato</h2>
+        <h2 id="lobbyTitle">Nella stanza</h2>
         <ul class="players" id="lobbyPlayers"></ul>
-        <p class="muted" style="margin:10px 0 0">Vedi solo tentativi e tempo: le loro griglie compaiono quando finisci tu.</p>
+        <p class="muted" id="lobbyHint" style="margin:10px 0 0"></p>
       </div>
 
       <div class="card">
@@ -223,9 +247,10 @@ a.def{color:var(--verde);font-family:var(--display);font-weight:600}
           <label class="f" for="nameLobby">Come ti chiami</label>
           <input class="t" id="nameLobby" maxlength="16" autocomplete="nickname" placeholder="Il tuo nome" style="margin-bottom:14px">
         </div>
+        <p class="status" id="lobbyStatus"></p>
         <button class="btn red" id="play" type="button">Gioca</button>
-        <button class="btn sec" id="shareChallenge" type="button">Manda la sfida</button>
-        <p class="muted" style="margin:12px 0 0">Il cronometro parte quando premi Gioca. Chi riceve il link gioca la stessa parola, anche da un altro telefono.</p>
+        <button class="btn sec" id="shareChallenge" type="button">Invita: manda il link</button>
+        <p class="muted" id="lobbyNote" style="margin:12px 0 0"></p>
       </div>
     </div>
   </section>
@@ -236,6 +261,7 @@ a.def{color:var(--verde);font-family:var(--display);font-weight:600}
       <div class="timer" id="timer" aria-label="Tempo">0:00,0</div>
       <div class="muted" id="hudInfo"></div>
     </div>
+    <div class="opp" id="opp" aria-label="Gli altri giocatori"></div>
     <div class="board-zone"><div class="board" id="board" aria-label="Griglia"></div></div>
     <div class="kb" id="kb" aria-label="Tastiera"></div>
   </section>
@@ -252,21 +278,24 @@ a.def{color:var(--verde);font-family:var(--display);font-weight:600}
         <div class="stat"><b id="endTries"></b><span>tentativi</span></div>
         <div class="stat"><b id="endTime"></b><span>tempo</span></div>
       </div>
+      <div class="next" id="nextBox" hidden><span id="nextText"></span><button type="button" id="nextGo">Entra</button></div>
       <div class="banner" id="banner" hidden></div>
       <div class="card">
         <h2>Classifica</h2>
         <ol class="rank" id="rank"></ol>
         <p class="muted" id="rankNote" style="margin:10px 0 0"></p>
       </div>
+      <button class="btn red" id="rematch" type="button">Rivincita con una parola nuova</button>
       <button class="btn red" id="shareResult" type="button">Manda il tuo risultato</button>
-      <button class="btn sec" id="newChallenge" type="button">Nuova sfida</button>
+      <button class="btn sec" id="invite" type="button">Invita qualcun altro</button>
+      <button class="btn sec" id="newChallenge" type="button">Torna all'inizio</button>
     </div>
   </section>
 
   <div class="foot">Talk with Fabio · pagina privata</div>
 </div>
 
-<div class="count" id="count" aria-live="assertive"><span id="countN">3</span></div>
+<div class="count" id="count" aria-live="assertive"><div><span id="countN">3</span><small id="countSub"></small></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -276,6 +305,7 @@ const VALID_RAW="aaaaaaaaahaakonaalonaaloxaanseaanteaazarabacoabanaabaniabaraaba
 
 (function(){
 "use strict";
+const API = "https://cinquina.boccuzzifabio.workers.dev/api";
 const VALID = new Set();
 for (let i = 0; i < VALID_RAW.length; i += 5) VALID.add(VALID_RAW.slice(i, i + 5));
 SOL_N.forEach(w => VALID.add(w)); SOL_H.forEach(w => VALID.add(w));
@@ -292,7 +322,7 @@ function getCh(code){ return mem[code] || (mem[code] = lsGet("ch:" + code, { res
 function saveCh(code){ lsSet("ch:" + code, mem[code]); const r = lsGet("recent", []).filter(c => c !== code); r.unshift(code); lsSet("recent", r.slice(0, 12)); }
 
 let devId = lsGet("dev", null);
-if (!devId){ devId = Math.random().toString(36).slice(2, 8); lsSet("dev", devId); }
+if (!devId || !/^[a-z0-9]{4,12}$/.test(devId)){ devId = Math.random().toString(36).slice(2, 10).padEnd(6, "x"); lsSet("dev", devId); }
 function getName(){ return (lsGet("name", "") || "").trim(); }
 function setName(n){ lsSet("name", cleanName(n)); }
 function cleanName(n){ return String(n || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 16); }
@@ -300,18 +330,20 @@ function cleanName(n){ return String(n || "").replace(/[\u0000-\u001f<>]/g, "").
 /* ---------- codici sfida ---------- */
 const M = 953, A = 389, B = 577, AINV = modInv(A, M);
 const AL = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-function modInv(a, m){ let [g, x] = egcd(a, m); return ((x % m) + m) % m; }
+function modInv(a, m){ const [, x] = egcd(a, m); return ((x % m) + m) % m; }
 function egcd(a, b){ if (!b) return [a, 1, 0]; const [g, x, y] = egcd(b, a % b); return [g, y, x - Math.floor(a / b) * y]; }
 function chk(s){ let t = 0; for (const c of s) t = (t * 37 + c.charCodeAt(0)) % 31; return AL[t]; }
 function makeCode(diff, idx){ const e = (idx * A + B) % M; const s = diff + AL[Math.floor(e / 31)] + AL[e % 31]; return s + chk(s); }
 function readCode(code){
   code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (code.length !== 4) return null;
-  const diff = code[0], body = code.slice(0, 3);
+  const diff = code[0];
   if (diff !== "N" && diff !== "D") return null;
-  if (chk(body) !== code[3]) return null;
-  const e = AL.indexOf(code[1]) * 31 + AL.indexOf(code[2]);
-  if (e < 0 || e >= M || AL.indexOf(code[1]) < 0 || AL.indexOf(code[2]) < 0) return null;
+  if (chk(code.slice(0, 3)) !== code[3]) return null;
+  const a = AL.indexOf(code[1]), b = AL.indexOf(code[2]);
+  if (a < 0 || b < 0) return null;
+  const e = a * 31 + b;
+  if (e >= M) return null;
   const idx = ((e - B + M * 10) * AINV) % M;
   const list = diff === "D" ? SOL_H : SOL_N;
   if (idx >= list.length) return null;
@@ -329,7 +361,7 @@ function newCode(diff){
   return makeCode(diff, idx);
 }
 
-/* ---------- risultati nel link ---------- */
+/* ---------- risultati nel link (ripiego se il server non risponde) ---------- */
 function b64e(str){ const b = new TextEncoder().encode(str); let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function b64d(s){ s = s.replace(/-/g, "+").replace(/_/g, "/"); const bin = atob(s); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
 function sig(code, list){ return chk(code + JSON.stringify(list)) + chk(JSON.stringify(list) + code) + chk("x" + JSON.stringify(list).length + code); }
@@ -339,7 +371,7 @@ function unpackResults(code, s){
     const [g, l] = JSON.parse(b64d(s));
     if (!Array.isArray(l) || g !== sig(code, l)) return [];
     return l.filter(r => Array.isArray(r) && r.length === 5).map(([n, d, t, ms, p]) => ({
-      n: cleanName(n) || "Anonimo", d: String(d).slice(0, 8), t: Math.max(1, Math.min(7, t | 0)),
+      n: cleanName(n) || "Anonimo", d: String(d).slice(0, 12), t: Math.max(1, Math.min(7, t | 0)),
       ms: Math.max(0, Math.min(36e5 * 24, +ms || 0)), p: String(p).replace(/[^012]/g, "").slice(0, 30)
     }));
   } catch(e){ return []; }
@@ -347,20 +379,27 @@ function unpackResults(code, s){
 function mergeResults(code, list){
   const ch = getCh(code);
   list.forEach(r => {
-    const i = ch.results.findIndex(x => x.d === r.d && x.n === r.n);
+    const i = ch.results.findIndex(x => x.d === r.d);
     if (i < 0) ch.results.push(r); else if (r.d !== devId) ch.results[i] = r;
   });
   saveCh(code);
 }
-function ranked(list){ return list.slice().sort((a, b) => (a.t - b.t) || (a.ms - b.ms)); }
+function rankedLocal(list){ return list.slice().sort((a, b) => (a.t - b.t) || (a.ms - b.ms)); }
 
 /* ---------- utilità ---------- */
-function fmt(ms){ const t = Math.floor(ms / 100); const d = t % 10, s = Math.floor(t / 10) % 60, m = Math.floor(t / 600); return m + ":" + String(s).padStart(2, "0") + "," + d; }
+function fmt(ms){ ms = Math.max(0, ms); const t = Math.floor(ms / 100); const d = t % 10, s = Math.floor(t / 10) % 60, m = Math.floor(t / 600); return m + ":" + String(s).padStart(2, "0") + "," + d; }
 function fmtShort(ms){ const s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 function strip(w){ return w.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
 let toastT;
 function toast(msg, ms){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), ms || 1600); }
-function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); document.body.classList.toggle("playing", id === "sGame"); window.scrollTo(0, 0); }
+let screen = "";
+function show(id){
+  screen = id;
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  document.body.classList.toggle("playing", id === "sGame");
+  document.body.classList.toggle("live-game", id === "sGame" && live.on);
+  window.scrollTo(0, 0);
+}
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function diffChip(node, d){ node.textContent = d === "D" ? "Difficile" : "Normale"; node.className = "chip " + (d === "D" ? "diff" : "norm"); }
 function linkFor(code, withResults){ const base = location.origin + location.pathname + "#s=" + code; return withResults ? base + "&r=" + packResults(code, getCh(code).results) : base; }
@@ -369,6 +408,13 @@ async function share(text, url){
   const full = text + "\n" + url;
   try { await navigator.clipboard.writeText(full); toast("Link copiato: incollalo dove vuoi"); }
   catch(e){ window.prompt("Copia il link:", full); }
+}
+function miniGrid(rows, full){
+  const g = el("div", "mini");
+  const pats = Array.isArray(rows) ? rows : (rows.match(/.{5}/g) || []);
+  pats.forEach(p => { for (const s of p) g.append(el("i", "s" + s)); });
+  if (full) for (let r = pats.length; r < ROWS; r++) for (let c = 0; c < LEN; c++) g.append(el("i", "e"));
+  return g;
 }
 
 /* ---------- valutazione ---------- */
@@ -379,10 +425,64 @@ function evaluate(guess, word){
   return res;
 }
 
+/* ---------- DIRETTA: server delle stanze ---------- */
+const live = { on: false, st: null, off: 0, rtt: 1e9, timer: null, code: null, queue: Promise.resolve() };
+async function api(op, extra){
+  if (!API || API.indexOf("/*") === 0) return null;
+  const t0 = Date.now();
+  try {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ op, code: cur.code, pid: devId, name: getName() || "Anonimo" }, extra || {})), headers: { "Content-Type": "text/plain" }, signal: ctl.signal, cache: "no-store" });
+    clearTimeout(to);
+    if (!r.ok) return null;
+    const st = await r.json(); const t1 = Date.now();
+    if (!st || !Array.isArray(st.players)) return null;
+    const rtt = t1 - t0;
+    if (rtt <= live.rtt * 1.5 || live.code !== cur.code){ live.off = st.now - (t0 + t1) / 2; live.rtt = Math.min(rtt, live.rtt); }
+    live.code = cur.code; live.st = st;
+    return st;
+  } catch(e){ return null; }
+}
+const sNow = () => Date.now() + live.off;
+const toLocal = t => t - live.off;
+function meLive(){ return live.st && live.st.players.find(p => p.pid === devId); }
+function stopPoll(){ clearTimeout(live.timer); live.timer = null; }
+function schedulePoll(){
+  stopPoll();
+  if (!live.on || !cur) return;
+  const ms = screen === "sGame" ? 1500 : screen === "sEnd" ? 2000 : 1000;
+  live.timer = setTimeout(async () => {
+    if (document.hidden){ schedulePoll(); return; }
+    const code = cur && cur.code;
+    const st = await api("poll");
+    if (!cur || cur.code !== code) return;
+    if (st) onState();
+    schedulePoll();
+  }, ms);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && live.on && cur){ api("poll").then(st => { if (st) onState(); }); } });
+window.addEventListener("pagehide", () => {
+  if (live.on && cur && API) try { navigator.sendBeacon(API, new Blob([JSON.stringify({ op: "leave", code: cur.code, pid: devId })], { type: "text/plain" })); } catch(e){}
+});
+function syncResultsFromServer(){
+  if (!live.st || !cur) return;
+  const done = live.st.players.filter(p => p.done).map(p => ({ n: p.name, d: p.pid, t: p.tries, ms: p.ms, p: p.rows.join("") }));
+  mergeResults(cur.code, done);
+}
+function onState(){
+  const me = meLive();
+  syncResultsFromServer();
+  if (screen === "sLobby"){
+    if (me && me.started && !me.done && (!game || game.done)) { beginCountdown(me.started); return; }
+    renderLobby();
+  } else if (screen === "sGame") renderOpp();
+  else if (screen === "sEnd") renderEnd();
+}
+
 /* ---------- stato ---------- */
 let cur = null;          // { code, diff, word }
 let game = null;         // { start, guesses:[], typing:"", done }
-let tick = null, busy = false;
+let tick = null, busy = false, counting = false;
 
 /* ---------- HOME ---------- */
 let homeDiff = "N";
@@ -406,7 +506,9 @@ function renderHome(){
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { homeDiff = b.dataset.d; renderHome(); }));
 $("nameHome").addEventListener("input", e => setName(e.target.value));
 $("create").addEventListener("click", () => {
-  const n = cleanName($("nameHome").value); if (n) setName(n);
+  const n = cleanName($("nameHome").value);
+  if (!n){ $("nameHome").focus(); toast("Prima scrivi il tuo nome"); return; }
+  setName(n);
   const code = newCode(homeDiff); getCh(code); saveCh(code);
   location.hash = "s=" + code;
 });
@@ -417,40 +519,101 @@ function joinCode(){
 }
 $("join").addEventListener("click", joinCode);
 $("codeIn").addEventListener("keydown", e => { if (e.key === "Enter") joinCode(); });
-$("goHome").addEventListener("click", () => { if (game && !game.done && cur){ saveProgress(); } history.pushState(null, "", location.pathname); route(); });
+$("goHome").addEventListener("click", () => { if (game && !game.done && cur) saveProgress(); history.pushState(null, "", location.pathname); route(); });
 
 /* ---------- LOBBY ---------- */
+function statusOf(p){
+  if (p.done) return p.tries <= 6 ? "trovata · " + p.tries + "/6 · " + fmt(p.ms) : "non trovata · " + fmt(p.ms);
+  if (p.started && sNow() >= p.started) return "sta giocando · " + p.rows.length + "/6";
+  if (p.started) return "sta per partire";
+  return p.online ? "pronto" : "uscito";
+}
 function renderLobby(){
   $("lobbyCode").textContent = cur.code;
   diffChip($("lobbyDiff"), cur.diff);
   $("topInfo").textContent = "";
-  const others = ranked(getCh(cur.code).results.filter(r => r.d !== devId));
-  $("lobbyOthers").hidden = !others.length;
-  const ul = $("lobbyPlayers"); ul.textContent = "";
-  others.forEach(r => { const li = el("li"); li.append(el("span", "who", r.n), el("span", null, r.t <= 6 ? r.t + "/6 · " + fmt(r.ms) : "non l'ha trovata · " + fmt(r.ms))); ul.append(li); });
   const n = getName();
-  $("nameLobby").value = n;
+  if (document.activeElement !== $("nameLobby")) $("nameLobby").value = n;
   $("lobbyNameBox").hidden = !!n;
+  const ul = $("lobbyPlayers"); ul.textContent = "";
+  if (live.on){
+    const ps = live.st.players.filter(p => p.online || p.started);
+    $("lobbyOthers").hidden = false;
+    $("lobbyTitle").textContent = "Nella stanza · " + ps.filter(p => p.online).length;
+    ps.forEach(p => {
+      const li = el("li"); const who = el("span", "who"); who.append(el("span", "dot" + (p.online ? " on" : "")), el("span", null, p.name + (p.pid === devId ? " (tu)" : "")));
+      li.append(who, el("span", "st", statusOf(p))); ul.append(li);
+    });
+    const started = !!live.st.startAt;
+    const others = ps.filter(p => p.pid !== devId && p.online).length;
+    $("lobbyHint").textContent = started ? "La partita è già partita: entri col tuo cronometro." : others ? "Quando qualcuno preme Via, parte il 3-2-1 per tutti quelli qui." : "Manda il link e aspetta che entrino: li vedi comparire qui.";
+    $("lobbyStatus").textContent = started ? "Partita in corso" : others ? "Tutti pronti?" : "In attesa degli altri…";
+    $("lobbyStatus").className = "status" + (started ? " live" : "");
+    $("play").textContent = started ? "Gioca adesso" : others ? "Via! Partiamo tutti" : "Via (anche da solo)";
+    $("lobbyNote").textContent = "In diretta: la classifica si aggiorna da sola su tutti i telefoni.";
+  } else {
+    const others = rankedLocal(getCh(cur.code).results.filter(r => r.d !== devId));
+    $("lobbyOthers").hidden = !others.length;
+    $("lobbyTitle").textContent = "Hanno già giocato";
+    others.forEach(r => { const li = el("li"); li.append(el("span", "who", r.n), el("span", "st", r.t <= 6 ? r.t + "/6 · " + fmt(r.ms) : "non l'ha trovata · " + fmt(r.ms))); ul.append(li); });
+    $("lobbyHint").textContent = "Vedi solo tentativi e tempo: le loro griglie compaiono quando finisci tu.";
+    $("lobbyStatus").textContent = API && API.indexOf("/*") !== 0 ? "Diretta non raggiungibile: si gioca col link" : "";
+    $("play").textContent = "Gioca";
+    $("lobbyNote").textContent = "Il cronometro parte quando premi Gioca. Chi riceve il link gioca la stessa parola e ti rimanda il suo risultato.";
+  }
   show("sLobby");
 }
 $("nameLobby").addEventListener("input", e => setName(e.target.value));
+$("nameLobby").addEventListener("change", () => { if (live.on) api("hello").then(st => { if (st) onState(); }); });
 $("shareChallenge").addEventListener("click", () => {
   const n = getName();
-  share((n ? n + " ti sfida" : "Ti sfido") + " a Cinquina (" + (cur.diff === "D" ? "difficile" : "normale") + "), codice " + cur.code + ". Vince chi trova la parola con meno tentativi.", linkFor(cur.code, getCh(cur.code).results.length > 0));
+  share((n ? n + " ti sfida" : "Ti sfido") + " a Cinquina (" + (cur.diff === "D" ? "difficile" : "normale") + "), codice " + cur.code + ". Entra e partiamo insieme!", linkFor(cur.code, !live.on && getCh(cur.code).results.length > 0));
 });
-$("play").addEventListener("click", () => {
+$("play").addEventListener("click", async () => {
   const n = cleanName($("nameLobby").value) || getName();
   if (!n){ $("lobbyNameBox").hidden = false; $("nameLobby").focus(); toast("Prima scrivi il tuo nome"); return; }
   setName(n);
-  countdown(() => {
+  if (live.on){
+    $("play").disabled = true;
+    await api("hello");
+    const st = await api(live.st && live.st.startAt ? "begin" : "go");
+    $("play").disabled = false;
+    const me = st && meLive();
+    if (me && me.started){ beginCountdown(me.started); return; }
+    toast("Connessione persa, riprova");
+    return;
+  }
+  countdownLocal(() => {
     game = { start: Date.now(), guesses: [], typing: "", done: false };
     saveProgress(); startGame();
   });
 });
-function countdown(cb){
+function countdownLocal(cb){
   const c = $("count"), n = $("countN"); let i = 3;
+  $("countSub").textContent = "";
   c.classList.add("on"); n.textContent = i;
   const t = setInterval(() => { i--; if (i === 0){ clearInterval(t); c.classList.remove("on"); cb(); } else n.textContent = i; }, 650);
+}
+function beginCountdown(startServer){
+  if (counting) return;
+  const startLocal = toLocal(startServer);
+  const ch = getCh(cur.code);
+  const prev = ch.progress && Math.abs(ch.progress.start - startLocal) < 5000 ? ch.progress.guesses : [];
+  game = { start: startLocal, guesses: prev.slice(), typing: "", done: false };
+  saveProgress();
+  if (Date.now() >= startLocal){ startGame(); return; }
+  counting = true;
+  const c = $("count"), n = $("countN");
+  const others = live.st.players.filter(p => p.pid !== devId && p.started === startServer).length;
+  $("countSub").textContent = others ? "partite insieme a " + others + (others === 1 ? " persona" : " persone") : "si parte";
+  c.classList.add("on");
+  const step = () => {
+    const left = startLocal - Date.now();
+    if (left <= 0){ c.classList.remove("on"); counting = false; startGame(); return; }
+    n.textContent = Math.ceil(left / 1000);
+    setTimeout(step, Math.min(100, left));
+  };
+  step();
 }
 
 /* ---------- GIOCO ---------- */
@@ -497,17 +660,35 @@ function paintKeys(){
   game.guesses.forEach(g => { const s = evaluate(g, cur.word); for (let i = 0; i < LEN; i++) best[g[i]] = Math.max(best[g[i]] ?? -1, s[i]); });
   document.querySelectorAll(".k").forEach(k => { k.classList.remove("s0", "s1", "s2"); if (best[k.dataset.k] != null) k.classList.add("s" + best[k.dataset.k]); });
 }
+function renderOpp(){
+  const box = $("opp"); box.textContent = "";
+  if (!live.on || !live.st) return;
+  live.st.players.filter(p => p.pid !== devId && p.started).forEach(p => {
+    const won = p.done && p.tries <= 6;
+    const c = el("div", "oc" + (won ? " won" : ""));
+    c.append(miniGrid(p.rows, true));
+    const t = el("div"); t.append(el("b", null, p.name), el("span", null, p.done ? (won ? "trovata " + p.tries + "/6" : "non trovata") : (sNow() < p.started ? "parte ora" : p.rows.length + "/6" + (p.online ? "" : " · uscito"))));
+    c.append(t); box.append(c);
+  });
+}
 function startGame(){
   buildBoard(); buildKb();
   game.guesses.forEach((g, i) => paintRow(i, g, evaluate(g, cur.word), false));
   paintKeys();
-  $("hudInfo").innerHTML = "";
+  $("hudInfo").textContent = "";
   const chip = el("span"); diffChip(chip, cur.diff);
   $("hudInfo").append(chip, el("div", null, "codice " + cur.code));
-  $("topInfo").textContent = "";
+  $("topInfo").textContent = live.on ? "● in diretta" : "";
   show("sGame");
+  renderOpp();
   clearInterval(tick);
   tick = setInterval(() => { $("timer").textContent = fmt(Date.now() - game.start); }, 100);
+  // riallinea il server se dei tentativi locali non gli sono arrivati
+  if (live.on){
+    const me = meLive();
+    if (me) for (let i = me.rows.length; i < game.guesses.length; i++) sendGuess(i, evaluate(game.guesses[i], cur.word).join(""));
+  }
+  schedulePoll();
 }
 function press(k){
   if (!game || game.done || busy) return;
@@ -515,6 +696,16 @@ function press(k){
   if (k === "back"){ game.typing = game.typing.slice(0, -1); paintRow(r, game.typing); return; }
   if (k === "enter"){ submit(); return; }
   if (game.typing.length < LEN){ game.typing += k; paintRow(r, game.typing); }
+}
+function sendGuess(row, pat){
+  live.queue = live.queue.then(async () => {
+    for (let i = 0; i < 4; i++){
+      const st = await api("guess", { row, pat });
+      if (st){ const me = meLive(); if (me && me.rows.length > row) return st; }
+      await new Promise(r => setTimeout(r, 600 * (i + 1)));
+    }
+  });
+  return live.queue;
 }
 function submit(){
   const r = game.guesses.length, g = game.typing;
@@ -529,6 +720,11 @@ function submit(){
   if (won || lost){ endMs = Date.now() - game.start; game.done = true; clearInterval(tick); $("timer").textContent = fmt(endMs); }
   saveProgress();
   if (won || lost) finish(won, endMs);
+  let sent = live.on ? sendGuess(r, states.join("")) : null;
+  if (sent && (won || lost)) sent.then(() => {
+    const me = meLive();
+    if (me && me.done && me.ms != null){ const ch = getCh(cur.code); const mine = ch.results.find(x => x.d === devId); if (mine){ mine.ms = me.ms; saveCh(cur.code); } if (screen === "sEnd") renderEnd(); }
+  });
   paintRow(r, g, states, true);
   setTimeout(() => {
     paintKeys(); busy = false;
@@ -547,6 +743,10 @@ function finish(won, ms){
 }
 
 /* ---------- FINE ---------- */
+function liveRank(players){
+  const key = p => p.done && p.tries <= 6 ? [0, p.tries, p.ms] : (p.started && !p.done) ? [1, -p.rows.length, 0] : p.done ? [2, 0, p.ms] : [3, 0, 0];
+  return players.slice().sort((a, b) => { const x = key(a), y = key(b); return (x[0] - y[0]) || (x[1] - y[1]) || (x[2] - y[2]); });
+}
 function renderEnd(){
   clearInterval(tick);
   const ch = getCh(cur.code), mine = ch.results.find(r => r.d === devId);
@@ -554,36 +754,77 @@ function renderEnd(){
   const won = mine.t <= 6;
   $("endHand").textContent = won ? "Trovata! La parola era" : "Peccato. La parola era";
   const wb = $("endWord"); wb.textContent = "";
-  for (const c of cur.word){ const t = el("div", "tile " + (won ? "s2" : "s0"), c); wb.append(t); }
+  for (const c of cur.word) wb.append(el("div", "tile " + (won ? "s2" : "s0"), c));
   $("endDef").href = "https://www.treccani.it/vocabolario/" + cur.word + "/";
   $("endTries").textContent = won ? mine.t + "/6" : "—";
   $("endTime").textContent = fmt(mine.ms);
-  diffChip(el("span"), cur.diff);
-  $("topInfo").textContent = cur.code;
+  $("topInfo").textContent = live.on ? "● in diretta" : cur.code;
 
-  const list = ranked(ch.results);
   const ol = $("rank"); ol.textContent = "";
-  list.forEach((r, i) => {
-    const li = el("li", i === 0 && r.t <= 6 ? "first" : "");
-    li.append(el("span", "pos", r.t <= 6 ? String(i + 1) : "–"));
-    const who = el("div"); const nm = el("span", "who", r.n); who.append(nm);
-    if (r.d === devId) who.append(el("span", "me", "tu"));
-    const mini = el("div", "mini"); for (const s of r.p) mini.append(el("i", "s" + s)); who.append(mini);
-    const res = el("div", "res"); res.append(el("div", null, r.t <= 6 ? r.t + "/6" : "non trovata"), el("div", "muted", fmt(r.ms)));
-    li.append(who, res); ol.append(li);
-  });
-  const others = list.filter(r => r.d !== devId);
-  $("rankNote").textContent = others.length ? "Se qualcun altro gioca, chiedigli di rimandarti il suo risultato: la classifica si aggiorna aprendo il suo link."
-    : "Per ora ci sei solo tu. Manda il link: chi gioca ti rimanda il suo risultato e qui compare la classifica.";
   const bn = $("banner");
-  if (others.length){
-    const top = list[0], meFirst = top.d === devId;
-    const tie = list.length > 1 && list[1].t === top.t && list[1].ms === top.ms;
-    bn.hidden = false; bn.className = "banner" + (meFirst ? "" : " lose");
-    bn.textContent = top.t > 6 ? "Nessuno l'ha trovata!" : tie ? "Pareggio perfetto!" : (meFirst ? "Hai vinto tu!" : "Ha vinto " + top.n);
-    if (top.t <= 6 && !tie){ const s = el("small", null, top.t + "/6 in " + fmt(top.ms)); bn.append(s); }
-  } else bn.hidden = true;
-  show("sEnd");
+  let pending = 0;
+  if (live.on && live.st){
+    let all = live.st.players.map(p => (p.pid === devId && !p.done) ? Object.assign({}, p, { done: true, tries: mine.t, ms: mine.ms, rows: mine.p.match(/.{5}/g) || [] }) : p);
+    if (!all.some(p => p.pid === devId)) all.push({ pid: devId, name: mine.n, online: true, started: 1, rows: mine.p.match(/.{5}/g) || [], done: true, tries: mine.t, ms: mine.ms });
+    const ps = liveRank(all.filter(p => p.started || p.done || p.pid === devId));
+    let pos = 0;
+    ps.forEach(p => {
+      const ok = p.done && p.tries <= 6; if (ok) pos++;
+      const playing = p.started && !p.done;
+      if (playing && p.online) pending++;
+      const li = el("li", ok && pos === 1 ? "first" : "");
+      li.append(el("span", "pos", ok ? String(pos) : "–"));
+      const who = el("div"); who.append(el("span", "who", p.name));
+      if (p.pid === devId) who.append(el("span", "me", "tu"));
+      who.append(miniGrid(p.rows, false));
+      const res = el("div", "res");
+      if (p.done) res.append(el("div", null, ok ? p.tries + "/6" : "non trovata"), el("div", "muted", fmt(p.ms)));
+      else if (playing) res.append(el("div", null, "gioca…"), el("div", "muted", p.rows.length + "/6" + (p.online ? "" : " · uscito")));
+      else res.append(el("div", "muted", "in attesa"));
+      li.append(who, res); ol.append(li);
+    });
+    const others = ps.filter(p => p.pid !== devId);
+    $("rankNote").textContent = pending ? "Classifica in diretta: si aggiorna da sola mentre gli altri giocano." : others.length ? "Tutti hanno finito." : "Per ora ci sei solo tu: invita qualcuno, giocherà la stessa parola col suo tempo.";
+    const top = ps[0];
+    if (others.length && top && top.done){
+      bn.hidden = false;
+      if (pending){ bn.className = "banner lose"; bn.textContent = (top.pid === devId ? "Per ora sei primo tu" : "Per ora è primo " + top.name); bn.append(el("small", null, "aspettiamo chi sta ancora giocando")); }
+      else {
+        const tie = ps[1] && ps[1].done && ps[1].tries === top.tries && ps[1].ms === top.ms;
+        bn.className = "banner" + (top.pid === devId ? "" : " lose");
+        bn.textContent = top.tries > 6 ? "Nessuno l'ha trovata!" : tie ? "Pareggio perfetto!" : (top.pid === devId ? "Hai vinto tu!" : "Ha vinto " + top.name);
+        if (top.tries <= 6 && !tie) bn.append(el("small", null, top.tries + "/6 in " + fmt(top.ms)));
+      }
+    } else bn.hidden = true;
+    const nx = live.st.next;
+    $("nextBox").hidden = !(nx && nx.code !== cur.code);
+    if (nx) $("nextText").textContent = nx.by + " propone la rivincita";
+  } else {
+    const list = rankedLocal(ch.results);
+    list.forEach((r, i) => {
+      const li = el("li", i === 0 && r.t <= 6 ? "first" : "");
+      li.append(el("span", "pos", r.t <= 6 ? String(i + 1) : "–"));
+      const who = el("div"); who.append(el("span", "who", r.n));
+      if (r.d === devId) who.append(el("span", "me", "tu"));
+      who.append(miniGrid(r.p, false));
+      const res = el("div", "res"); res.append(el("div", null, r.t <= 6 ? r.t + "/6" : "non trovata"), el("div", "muted", fmt(r.ms)));
+      li.append(who, res); ol.append(li);
+    });
+    const others = list.filter(r => r.d !== devId);
+    $("rankNote").textContent = others.length ? "Chi gioca dopo ti rimanda il suo risultato: aprendo il suo link la classifica si aggiorna." : "Manda il link: chi gioca ti rimanda il suo risultato e qui compare la classifica.";
+    if (others.length){
+      const top = list[0], tie = list[1].t === top.t && list[1].ms === top.ms;
+      bn.hidden = false; bn.className = "banner" + (top.d === devId ? "" : " lose");
+      bn.textContent = top.t > 6 ? "Nessuno l'ha trovata!" : tie ? "Pareggio perfetto!" : (top.d === devId ? "Hai vinto tu!" : "Ha vinto " + top.n);
+      if (top.t <= 6 && !tie) bn.append(el("small", null, top.t + "/6 in " + fmt(top.ms)));
+    } else bn.hidden = true;
+    $("nextBox").hidden = true;
+  }
+  $("rematch").hidden = !live.on;
+  $("shareResult").hidden = live.on;
+  $("invite").hidden = !live.on;
+  if (screen !== "sEnd") show("sEnd");
+  schedulePoll();
 }
 $("shareResult").addEventListener("click", () => {
   const ch = getCh(cur.code), mine = ch.results.find(r => r.d === devId);
@@ -591,16 +832,29 @@ $("shareResult").addEventListener("click", () => {
   const head = "Cinquina " + cur.code + " · " + mine.n + ": " + (mine.t <= 6 ? mine.t + "/6 in " + fmt(mine.ms) : "non trovata");
   share(head + (others.length ? ". Apri il link per la classifica." : ". Tocca a te, stessa parola!"), linkFor(cur.code, true));
 });
+$("invite").addEventListener("click", () => share("Gioca a Cinquina con noi, codice " + cur.code + ": stessa parola, classifica in diretta.", linkFor(cur.code, false)));
+$("rematch").addEventListener("click", async () => {
+  const nx = live.st && live.st.next;
+  if (nx && nx.code !== cur.code){ location.hash = "s=" + nx.code; return; }
+  const code = newCode(cur.diff);
+  const st = await api("next", { next: code });
+  const final = st && st.next ? st.next.code : code;
+  location.hash = "s=" + final;
+});
+$("nextGo").addEventListener("click", () => { const nx = live.st && live.st.next; if (nx) location.hash = "s=" + nx.code; });
 $("newChallenge").addEventListener("click", () => { history.pushState(null, "", location.pathname); route(); });
 
 /* ---------- ROUTER ---------- */
-function route(){
-  clearInterval(tick); busy = false;
+let routeId = 0;
+async function route(){
+  const my = ++routeId;
+  clearInterval(tick); stopPoll(); busy = false; counting = false; $("count").classList.remove("on");
   const h = new URLSearchParams(location.hash.slice(1));
   const s = h.get("s");
-  if (!s){ cur = null; game = null; renderHome(); return; }
+  if (!s){ cur = null; game = null; live.on = false; renderHome(); return; }
   const info = readCode(s);
-  if (!info){ cur = null; game = null; renderHome(); toast("Link non valido"); return; }
+  if (!info){ cur = null; game = null; live.on = false; renderHome(); toast("Link non valido"); return; }
+  if (!cur || cur.code !== info.code){ live.st = null; live.rtt = 1e9; }
   cur = info;
   const r = h.get("r");
   if (r){
@@ -608,7 +862,16 @@ function route(){
     history.replaceState(null, "", location.pathname + "#s=" + info.code);
   }
   const ch = getCh(info.code); saveCh(info.code);
-  if (ch.results.some(x => x.d === devId)){ game = { done: true, guesses: [] }; renderEnd(); return; }
+  const st = getName() ? await api("hello") : await api("poll");
+  if (my !== routeId) return;
+  live.on = !!st;
+  if (st) syncResultsFromServer();
+  const me = live.on && meLive();
+  if (ch.results.some(x => x.d === devId) || (me && me.done)){ game = { done: true, guesses: [] }; renderEnd(); return; }
+  if (live.on){
+    if (me && me.started){ beginCountdown(me.started); return; }
+    game = null; renderLobby(); schedulePoll(); return;
+  }
   if (ch.progress){ game = { start: ch.progress.start, guesses: ch.progress.guesses.slice(), typing: "", done: false }; startGame(); return; }
   game = null; renderLobby();
 }
@@ -616,6 +879,7 @@ window.addEventListener("hashchange", route);
 window.addEventListener("popstate", route);
 route();
 })();
+
 </script>
 </body>
 </html>
