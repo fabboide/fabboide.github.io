@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "10 dicembre 2026, 20:40";
+var SALDI_AGGIORNATO = "11 dicembre 2026, 21:51";
 
 var SALDI = {
 
@@ -63,8 +63,8 @@ var SALDI = {
     pacchetto: 8,
     inizio: "2026-09-28",
     fatte_prima: 0,
-    fatte: 7,
-    prenotate: 1,
+    fatte: 8,
+    prenotate: 0,
     rimaste: 0,
     passate: [
       "2026-10-09T17:00:00+02:00",
@@ -73,11 +73,10 @@ var SALDI = {
       "2026-10-22T16:30:00+02:00",
       "2026-10-29T16:30:00+01:00",
       "2026-11-20T16:00:00+01:00",
-      "2026-12-04T15:30:00+01:00"
+      "2026-12-04T15:30:00+01:00",
+      "2026-12-11T15:30:00+01:00"
     ],
-    prossime: [
-      { quando: "2026-12-11T15:30:00+01:00", fine: "2026-12-11T16:20:00+01:00", gestisci: "https://cal.com/booking/8NF6oRPh9hDxDv5uUEJG98?changes=true" }
-    ],
+    prossime: [],
     promemoria: "Per Fabio: quella del 9 ottobre alle 9:00 non c'è più sul calendario, l'ha spostata lui: adesso è il 9 alle 17:00, prenotata da Cal.com il 7 ottobre, e quella la conto. · Le lezioni di agosto e inizio settembre (27/8, 28/8, 3/9, 10/9) restano fuori da questo pacchetto: il conteggio parte dal 28 settembre."
   },
 
@@ -130,8 +129,8 @@ var SALDI = {
     pacchetto: 46,
     inizio: "2026-09-15",
     fatte_prima: 0,
-    fatte: 19,
-    prenotate: 7,
+    fatte: 20,
+    prenotate: 6,
     rimaste: 20,
     passate: [
       "2026-09-21T14:00:00+02:00",
@@ -152,10 +151,10 @@ var SALDI = {
       "2026-12-07T09:00:00+01:00",
       "2026-12-09T09:30:00+01:00",
       "2026-12-09T10:30:00+01:00",
-      "2026-12-10T09:30:00+01:00"
+      "2026-12-10T09:30:00+01:00",
+      "2026-12-11T09:00:00+01:00"
     ],
     prossime: [
-      { quando: "2026-12-11T09:00:00+01:00", fine: "2026-12-11T09:50:00+01:00", gestisci: "https://cal.com/booking/i1jxxzDEj9ZkP6pr61E1bs?changes=true" },
       { quando: "2026-12-14T09:00:00+01:00", fine: "2026-12-14T09:50:00+01:00", gestisci: "https://cal.com/booking/dewi9deaQc6SqhVPgGN9zS?changes=true" },
       { quando: "2026-12-15T10:00:00+01:00", fine: "2026-12-15T10:50:00+01:00", gestisci: "https://cal.com/booking/cxuLcReESvxQyzoms9YtJK?changes=true" },
       { quando: "2026-12-16T09:30:00+01:00", fine: "2026-12-16T10:20:00+01:00", gestisci: "https://cal.com/booking/hGvtNv1fzZC4hiJfidJLbo?changes=true" },
