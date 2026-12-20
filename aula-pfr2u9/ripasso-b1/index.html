@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripasso B1 · Talk with Fabio</title>
+<meta name="description" content="La grammatica del B1 un argomento alla volta: regola corta e sei domande, prima del test.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="https://talkwithfabio.com/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://talkwithfabio.com/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="https://talkwithfabio.com/apple-touch-icon.png">
+<meta name="theme-color" content="#F7F4EC">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{
+  --basil:#2E5E4E; --basil-deep:#16233F; --tomato:#C4312B; --lemon:#E8A33D;
+  --kraft:#D9BC8C; --stone:#F7F4EC; --paper:#FFFDF8;
+  --ink:#16233F; --muted:#4A5670; --line:#DFD8C7; --ok:#2E5E4E; --warn:#C4312B;
+  --bubble:#E7F0EA;
+  --hand:"Caveat","Segoe Script",cursive;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --text:"Newsreader",Georgia,"Times New Roman",serif;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--text);font-size:1.05rem;line-height:1.6}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+
+/* Barra e testata */
+.topbar{border-bottom:1px solid var(--line);background:var(--paper)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:var(--display);font-weight:700}
+.logo-mark{width:21px;height:21px;border-radius:50%;border:1px solid var(--ink);background:conic-gradient(from 180deg,#E8A33D 0 25%,#C4312B 0 50%,#2E5E4E 0 75%,#16233F 0)}
+.back-link{font-family:var(--display);font-weight:600;font-size:.9rem;color:inherit}
+.ribbon{height:8px;background:repeating-linear-gradient(135deg,var(--tomato) 0 14px,var(--lemon) 14px 28px,var(--basil) 28px 42px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
+header.sign{padding:40px 0 6px}
+.sign h1{font-family:var(--display);font-weight:800;font-size:clamp(2.5rem,7vw,4.2rem);line-height:.95;margin:0;color:var(--tomato)}
+.sign p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.en{color:var(--muted);font-style:italic;font-size:.88em}
+
+/* Linguette */
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px;border-bottom:2px solid var(--line)}
+nav.steps button{font-family:var(--display);background:none;border:0;padding:10px 13px 12px;font-weight:700;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px}
+nav.steps button .n{font-family:var(--hand);font-size:1.4rem;margin-right:6px;font-weight:400}
+nav.steps button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--tomato)}
+nav.steps .side{margin-left:auto;color:var(--basil)}
+section.phase{display:none}
+section.phase.active{display:block}
+h2{font-family:var(--display);font-weight:700;font-size:1.7rem;margin:10px 0 4px}
+h3{font-family:var(--display);font-size:1.08rem;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:72ch}
+
+/* Pezzi comuni */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.btn{font-family:var(--display);font-weight:700;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 16px}
+.btn.red{background:var(--tomato);border-color:var(--tomato)}
+.btn.green{background:var(--basil);border-color:var(--basil)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.timer{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700}
+.timer output{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+.timer.zero output{color:var(--tomato)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:var(--display);font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{font-family:var(--display);font-weight:700;color:var(--basil)}
+
+
+
+/* Comuni presi da Che mi racconti? */
+.nota-gram{font-family:var(--hand);font-size:1.22rem;color:var(--tomato);margin-top:10px}
+.riga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.vuoto{color:var(--muted);text-align:center;padding:26px 10px}
+/* Appunti */
+.appunti{margin-top:26px}
+.appunti textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);resize:vertical;font-family:var(--text)}
+.appunti .riga{justify-content:space-between}
+.salvato{font-family:var(--hand);font-size:1.15rem;color:var(--basil)}
+
+
+/* Ripasso B1 */
+.riga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.mini{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+.btn.grande{font-size:1.05rem;padding:11px 20px}
+.temi{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}
+.temi button{font-family:var(--display);font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;display:flex;align-items:center;gap:7px}
+.temi button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.temi button .pt{font-family:var(--hand);font-size:1.15rem;font-weight:400;line-height:1}
+.temi button.ok .pt{color:var(--basil)}
+.temi button[aria-pressed="true"].ok .pt{color:#9ED3B5}
+.temi button.misto{border-color:var(--tomato);color:var(--tomato)}
+.temi button.misto[aria-pressed="true"]{background:var(--tomato);color:var(--paper)}
+.regola{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.regola h2{margin:0 0 6px;font-size:1.5rem}
+.regola p{margin:6px 0}
+.regola ul{margin:6px 0 6px 20px;padding:0}
+.regola li{margin:3px 0}
+.regola .tr{border-left:4px solid var(--tomato);padding:6px 10px;background:var(--stone);border-radius:0 10px 10px 0;margin-top:10px}
+.regola .tr b:first-child{color:var(--tomato)}
+.regola table{width:100%;border-collapse:collapse;font-size:.95rem;margin:6px 0}
+.regola th,.regola td{border:1px solid var(--line);padding:4px 7px;text-align:left}
+.regola th{background:var(--stone);font-family:var(--display)}
+.quiz{border:2px solid var(--ink);border-radius:20px;background:var(--paper);padding:18px 20px}
+.quiz .et{font-family:var(--hand);font-size:1.3rem;color:var(--basil);margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}
+.quiz .q{font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,4.2vw,1.65rem);line-height:1.25;margin:0 0 14px}
+.quiz .q u{text-decoration:none;border-bottom:3px solid var(--lemon);padding:0 .6em}
+.opz{display:grid;gap:8px}
+.opz button{font-family:var(--display);font-weight:700;font-size:1.08rem;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 14px;text-align:left}
+.opz button.si{background:#E7F0EA;border-color:var(--basil)}
+.opz button.no{background:#F8E3E1;border-color:var(--tomato)}
+.spieg{min-height:1.6em;margin-top:12px;font-size:1.02rem}
+.spieg.ok b{color:var(--basil)}
+.spieg.ko b{color:var(--tomato)}
+.barra{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:14px}
+.barra i{display:block;height:100%;background:var(--basil);width:0;transition:width .25s}
+.fine{text-align:center;padding:10px 0}
+.fine .grande-n{font-family:var(--display);font-weight:800;font-size:3rem;color:var(--basil);line-height:1}
+.riep{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.riep li{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;font-size:.95rem}
+.riep .b{height:8px;border-radius:999px;background:var(--line);overflow:hidden;grid-column:1/3}
+.riep .b i{display:block;height:100%;background:var(--basil)}
+.riep .b i.basso{background:var(--tomato)}
+.riep .v{text-align:right;font-family:var(--display);font-weight:700}
+.pronta{margin-top:12px;font-family:var(--hand);font-size:1.4rem;color:var(--basil)}
+.sbagliate{margin:10px 0 0;padding-left:18px;font-size:.95rem}
+.sbagliate li{margin:4px 0}
+</style>
+</head>
+
+<body>
+<header class="topbar"><div class="topbar-in"><a class="logo" href="https://talkwithfabio.com/"><span class="logo-mark" aria-hidden="true"></span>Talk with Fabio</a><a class="back-link" href="../">&larr; La mia aula</a></div></header>
+<div class="ribbon" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="sign">
+    <h1>Ripasso B1</h1>
+    <p>Tutto quello che controlla il test B1, un argomento alla volta: prima la regola corta, poi sei o sette domande. Quando ogni argomento è sopra l'80%, sei pronta per il test.</p>
+  </header>
+
+  <div class="temi" id="temi" role="toolbar" aria-label="Argomenti"></div>
+
+  <div class="grid2">
+    <div>
+      <div class="regola" id="regola"></div>
+      <div class="quiz" id="quiz" style="margin-top:16px">
+        <p class="et"><span id="qTema"></span><span id="qPos"></span></p>
+        <div id="qCorpo"></div>
+        <div class="barra"><i id="qBarra"></i></div>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>A che punto sei</h3>
+      <ul class="riep" id="riep"></ul>
+      <p class="pronta" id="pronta"></p>
+      <h3 style="margin-top:16px">Come si usa</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>leggete insieme la regola, lei la spiega con parole sue</li>
+        <li>poi le domande: la risposta la dice a voce, con la frase intera, e solo dopo clicca</li>
+        <li>alla fine «Giro misto»: dieci domande da tutti gli argomenti, come al test</li>
+      </ul>
+      <div class="riga"><button class="btn ghost" id="azzera" type="button">Azzera i punteggi</button></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function mescola(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* o[0] è sempre la risposta giusta: le opzioni si mescolano a ogni giro */
+  var TEMI = [
+    {id:"passato", t:"Il passato", r:
+      "<h2>Passato prossimo o imperfetto?</h2>" +
+      "<table><tr><th>passato prossimo: i fatti</th><th>imperfetto: la scena</th></tr>" +
+      "<tr><td>azioni concluse, che fanno andare avanti la storia: <i>sono uscita, ho visto, sono tornata</i><br>periodi chiusi, anche lunghi: <i>ho vissuto a Berlino per tre anni</i></td>" +
+      "<td>com'era: ora, tempo, età, stati d'animo: <i>era tardi, faceva freddo, ero stanca</i><br>abitudini e azioni in corso: <i>da piccola andavo..., mentre leggevo...</i></td></tr></table>" +
+      "<p><b>Essere</b> con movimento e cambiamento (andare, uscire, partire, arrivare, tornare, restare, diventare, nascere) e con <b>tutti i riflessivi</b>: il participio si accorda (<i>Anna è partit<b>a</b>, ci siamo divertit<b>i</b></i>). Gli altri verbi: <b>avere</b>.</p>" +
+      "<p><b>Trapassato</b> (avevo fatto, ero arrivata) = un passato prima di un altro passato.</p>" +
+      "<p class='tr'><b>Trappola:</b> mettere tutto al passato prossimo. Un racconto ha quasi sempre due piani.</p>",
+     q:[
+      {q:"Ieri sera ___ stanchissima, così sono andata a letto presto.", o:["ero","sono stata","sarei"], n:"Uno stato d'animo, la scena: imperfetto."},
+      {q:"Quando mi ha chiamato Marco, ___ la doccia.", o:["facevo","ho fatto","avevo fatto"], n:"Un'azione in corso interrotta da un'altra: imperfetto."},
+      {q:"Da bambina ___ sempre al mare con i nonni.", o:["andavo","sono andata","andrei"], n:"Un'abitudine del passato: imperfetto."},
+      {q:"L'anno scorso ___ in Spagna per sei mesi.", o:["ho vissuto","vivevo","ero vissuta"], n:"Un periodo chiuso, anche se lungo: passato prossimo."},
+      {q:"Le mie amiche ___ alle otto.", o:["sono partite","hanno partito","sono partiti"], n:"Partire vuole essere, e il participio si accorda: amiche → partite."},
+      {q:"Stamattina ___ alle sei.", o:["mi sono svegliata","ho svegliato","mi ho svegliata"], n:"I riflessivi al passato vogliono sempre essere."},
+      {q:"Quando sono arrivata in centro, il negozio ___.", o:["aveva già chiuso","ha già chiuso","chiudeva già"], n:"Una cosa successa prima di un altro fatto passato: trapassato."}
+     ]},
+    {id:"presente", t:"Presente e futuro", r:
+      "<h2>Presente e futuro</h2>" +
+      "<p>Il <b>presente</b> si usa anche per il futuro vicino o programmato: <i>domani parto, sabato vengo da te</i>.</p>" +
+      "<p>Con <b>da</b> + tempo dice una cosa cominciata nel passato che <b>continua</b>: <i>studio il violino da cinque anni</i>. Con <b>per</b> + tempo, al passato, un periodo <b>chiuso</b>: <i>ho studiato tedesco per due anni</i>. Con <b>fra</b> + tempo, il futuro: <i>parto fra un mese</i>.</p>" +
+      "<p>Il <b>futuro</b> per i progetti e per le ipotesi: <i>Non risponde? Sarà in riunione.</i> Dopo <i>quando</i> e <i>appena</i>, se si parla del futuro, l'italiano usa il futuro: <i>quando andrò in pensione</i>.</p>" +
+      "<p class='tr'><b>Trappola:</b> l'inglese «I have been studying for five years» non è «ho studiato per», ma <b>studio da</b>.</p>",
+     q:[
+      {q:"Studio il pianoforte ___ cinque anni.", o:["da","per","fa"], n:"Cominciato e ancora in corso: presente + da."},
+      {q:"Ho studiato tedesco ___ due anni, poi ho smesso.", o:["per","da","fra"], n:"Un periodo chiuso: passato + per."},
+      {q:"___ tre settimane parto per le vacanze.", o:["Fra","Da","Per"], n:"Da adesso in avanti: fra (o tra)."},
+      {q:"Domani ___ a Milano per lavoro.", o:["vado","andavo","sono andata"], n:"Il futuro programmato si dice anche col presente."},
+      {q:"Non risponde al telefono: ___ in riunione.", o:["sarà","è stato","fosse"], n:"Il futuro per un'ipotesi sul presente."},
+      {q:"Quando ___ in pensione, viaggerò molto.", o:["andrò","andrei","andassi"], n:"Quando + futuro, se si parla del futuro."}
+     ]},
+    {id:"condizionale", t:"Il condizionale", r:
+      "<h2>Il condizionale</h2>" +
+      "<ul><li>per chiedere con gentilezza: <i>vorrei, potresti, mi daresti</i></li>" +
+      "<li>per un desiderio: <i>mi piacerebbe, andrei volentieri</i></li>" +
+      "<li>per un consiglio: <i>dovresti, al posto tuo...</i></li>" +
+      "<li>per una possibilità: <i>potrebbe piovere</i></li>" +
+      "<li>al passato, per un rimpianto: <i>avrei dovuto, sarebbe stato meglio</i></li></ul>" +
+      "<p>Forme da sapere: <i>vorrei, potrei, dovrei, sarei, avrei, farei, andrei, verrei, berrei</i>. Il passato è <i>avrei / sarei</i> + participio.</p>",
+     q:[
+      {q:"___ un'informazione, per favore.", o:["Vorrei","Voglio che","Volessi"], n:"Per chiedere con gentilezza: condizionale."},
+      {q:"Sei stanca: ___ andare a dormire presto.", o:["dovresti","devi che","dovessi"], n:"Un consiglio: dovresti."},
+      {q:"Con più tempo, ___ volentieri un corso di cucina.", o:["farei","farò","facessi"], n:"Un desiderio: condizionale presente."},
+      {q:"Ieri non sono andata alla cena di Anna: ___ andarci.", o:["avrei dovuto","dovrei","avessi dovuto"], n:"Un rimpianto sul passato: condizionale passato."},
+      {q:"___ chiudere la finestra? Ho freddo.", o:["Potresti","Potessi","Puoi che"], n:"Una richiesta gentile: potresti."},
+      {q:"Secondo il meteo, domani ___ nevicare.", o:["potrebbe","potesse","potrà che"], n:"Una possibilità: potrebbe."}
+     ]},
+    {id:"congiuntivo", t:"Congiuntivo e se", r:
+      "<h2>Il congiuntivo presente, e il se</h2>" +
+      "<p>Dopo <b>opinione, speranza, desiderio, dubbio</b>, quando i soggetti sono diversi: <i>penso che, credo che, spero che, voglio che, è importante che, è meglio che, benché</i>.</p>" +
+      "<table><tr><th>essere</th><th>avere</th><th>fare</th><th>andare</th><th>potere</th><th>parlare</th><th>prendere</th></tr>" +
+      "<tr><td>sia</td><td>abbia</td><td>faccia</td><td>vada</td><td>possa</td><td>parli</td><td>prenda</td></tr></table>" +
+      "<p>Con lo <b>stesso soggetto</b>: di + infinito: <i>spero di venire</i>. Con una <b>certezza</b> (so che, sono sicura che): indicativo. <i>Anche se</i> + indicativo, <i>benché</i> + congiuntivo.</p>" +
+      "<p><b>Se + presente</b> per una condizione possibile: <i>se fa bello, andiamo al lago</i>.</p>",
+     q:[
+      {q:"Penso che Luca ___ ragione.", o:["abbia","avesse","ha avuto"], n:"Penso che + congiuntivo."},
+      {q:"So che Anna ___ a Parigi.", o:["vive","viva","vivesse"], n:"So che è una certezza: indicativo."},
+      {q:"Spero ___ venire alla festa.", o:["di","che io","a"], n:"Stesso soggetto: spero di + infinito."},
+      {q:"È importante che voi ___ in orario.", o:["siate","siete","sareste"], n:"È importante che + congiuntivo."},
+      {q:"Anche se ___ stanca, vengo.", o:["sono","sia","fossi"], n:"Anche se vuole l'indicativo."},
+      {q:"Benché ___ tardi, restiamo ancora un po'.", o:["sia","è","fosse"], n:"Benché vuole il congiuntivo."},
+      {q:"Se ___ freddo, chiudi la finestra.", o:["hai","abbia","avessi"], n:"Una condizione possibile: se + presente."}
+     ]},
+    {id:"imperativo", t:"L'imperativo", r:
+      "<h2>L'imperativo</h2>" +
+      "<table><tr><th></th><th>tu</th><th>voi</th><th>Lei</th></tr>" +
+      "<tr><td>parlare</td><td>parla</td><td>parlate</td><td>parli</td></tr>" +
+      "<tr><td>prendere</td><td>prendi</td><td>prendete</td><td>prenda</td></tr>" +
+      "<tr><td>partire</td><td>parti</td><td>partite</td><td>parta</td></tr></table>" +
+      "<p><b>Negativo del tu = non + infinito</b>: <i>non parlare, non preoccuparti</i>. Per gli altri: <i>non partite, non parta</i>.</p>" +
+      "<p>I pronomi si attaccano (tu, voi): <i>dimmi, fallo, aspettateci</i>. Con <i>da', di', fa', sta', va'</i> la consonante raddoppia: <i>dammi, dimmelo, fammi</i>. Con il Lei restano davanti: <i>mi dica</i>.</p>",
+     q:[
+      {q:"Marco, ___ la porta, per favore!", o:["chiudi","chiuda","chiudere"], n:"Tu, verbo in -ere: chiudi."},
+      {q:"Non ___, va tutto bene!", o:["preoccuparti","ti preoccupi","preoccupati"], n:"Negativo del tu: non + infinito."},
+      {q:"Signora, ___ pure!", o:["entri","entra","entrate"], n:"Con il Lei: entri."},
+      {q:"Il numero di Paolo? ___ subito!", o:["Dammelo","Dammilo","Damelo"], n:"Da' + me + lo: dammelo."},
+      {q:"Ragazzi, non ___ rumore!", o:["fate","fare","facete"], n:"Negativo del voi: non + imperativo normale."},
+      {q:"Se vedi Anna, ___ di chiamarmi.", o:["dille","dilla","digli"], n:"Dire a lei: le, attaccato a di': dille."}
+     ]},
+    {id:"pronomi", t:"I pronomi", r:
+      "<h2>I pronomi</h2>" +
+      "<table><tr><th></th><th>lui</th><th>lei / Lei</th><th>loro</th></tr>" +
+      "<tr><td>diretti (chi? che cosa?)</td><td>lo</td><td>la / La</td><td>li, le</td></tr>" +
+      "<tr><td>indiretti (a chi?)</td><td>gli</td><td>le / Le</td><td>gli</td></tr></table>" +
+      "<ul><li>Prima del verbo coniugato, attaccati a infinito e imperativo: <i>lo vedo, voglio vederlo, chiamalo</i>.</li>" +
+      "<li><i>Mi, ti</i> davanti al verbo; <i>me, te</i> dopo una preposizione: <i>vieni con me</i>.</li>" +
+      "<li>Al passato con <i>lo, la, li, le</i> il participio si accorda: <i>la torta? l'ho fatta io</i>.</li>" +
+      "<li><b>Ne</b> = di questo, una quantità. <b>Ci</b> = lì, a quella cosa.</li>" +
+      "<li>Due pronomi insieme: <i>me lo, te la, glielo, gliela, ce ne</i>.</li></ul>" +
+      "<p class='tr'><b>Trappola:</b> telefonare, dire, rispondere, chiedere, scrivere vogliono <b>a</b>: indiretti (gli, le).</p>",
+     q:[
+      {q:"Hai sentito Paolo? Sì, ___ ho scritto stamattina.", o:["gli","lo","le"], n:"Scrivere a Paolo: indiretto maschile, gli."},
+      {q:"Le foto? ___ ho già mandate.", o:["Le","Li","Gli"], n:"Le foto: diretto femminile plurale, e il participio si accorda."},
+      {q:"Quante sorelle hai? ___ ho tre.", o:["Ne","Le","Ci"], n:"Una quantità: ne."},
+      {q:"Pensi ancora a quel viaggio? Sì, ___ penso sempre.", o:["ci","ne","lo"], n:"Pensare a qualcosa: ci."},
+      {q:"Questo regalo è per ___.", o:["te","ti","tu"], n:"Dopo una preposizione: te."},
+      {q:"La signora Rossi? ___ ho telefonato ieri.", o:["Le","La","Gli"], n:"Telefonare a lei: indiretto femminile, le."},
+      {q:"Il libro di Marta? ___ restituisco domani.", o:["Glielo","Gliela","Le lo"], n:"A lei + il libro: glielo."}
+     ]},
+    {id:"accordi", t:"Gli accordi", r:
+      "<h2>Gli accordi</h2>" +
+      "<p>L'aggettivo si accorda con il nome: <i>una giacca rossa, i pantaloni neri, le scarpe nuove</i>. <b>Blu, rosa, viola, beige</b> non cambiano.</p>" +
+      "<p>Gli aggettivi in <b>-e</b> hanno solo singolare e plurale: <i>un amico gentile, delle amiche gentili</i>. In <b>-co</b>: <i>simpatico, simpatici, simpatiche</i>.</p>" +
+      "<p>Anche <b>tutto</b>: <i>tutta la settimana, tutti i giorni, tutte le volte</i>.</p>" +
+      "<p>Il participio si accorda con <b>essere</b> e con <b>lo, la, li, le</b> davanti al verbo.</p>",
+     q:[
+      {q:"Ho comprato due borse ___.", o:["nere","neri","nera"], n:"Borse: femminile plurale."},
+      {q:"Ho lavorato ___ la settimana.", o:["tutta","tutto","tutte"], n:"La settimana: femminile singolare."},
+      {q:"Le ragazze sono ___ tardi.", o:["arrivate","arrivati","arrivata"], n:"Con essere il participio si accorda con il soggetto."},
+      {q:"I miei vicini sono molto ___.", o:["simpatici","simpatiche","simpatico"], n:"Vicini: maschile plurale, -co → -ci."},
+      {q:"Indossa una giacca ___.", o:["blu","blua","blue"], n:"Blu non cambia mai."},
+      {q:"La pizza? L'ho ___ io.", o:["fatta","fatto","fatte"], n:"La davanti al verbo: il participio si accorda."}
+     ]},
+    {id:"connettivi", t:"I connettivi", r:
+      "<h2>Le parole che legano le frasi</h2>" +
+      "<table><tr><th>per dire...</th><th>connettivi</th></tr>" +
+      "<tr><td>la causa</td><td>perché, siccome (all'inizio della frase), dato che</td></tr>" +
+      "<tr><td>la conseguenza</td><td>quindi, perciò, così, allora</td></tr>" +
+      "<tr><td>l'opposizione</td><td>ma, però, invece, mentre</td></tr>" +
+      "<tr><td>la concessione</td><td>anche se + indicativo, benché + congiuntivo</td></tr>" +
+      "<tr><td>la condizione</td><td>se</td></tr>" +
+      "<tr><td>il tempo</td><td>quando, mentre, prima di + infinito, dopo che, appena</td></tr></table>",
+     q:[
+      {q:"___ era tardi, abbiamo preso un taxi.", o:["Siccome","Quindi","Però"], n:"La causa, all'inizio della frase: siccome."},
+      {q:"Il ristorante era pieno, ___ siamo andati altrove.", o:["quindi","perché","benché"], n:"La conseguenza: quindi."},
+      {q:"Mi piace il mare, ___ preferisco la montagna.", o:["però","perché","siccome"], n:"L'opposizione: però."},
+      {q:"___ piova, andiamo a fare una passeggiata.", o:["Benché","Anche se","Perché"], n:"Piova è congiuntivo: benché."},
+      {q:"___ di partire, controlla il gas.", o:["Prima","Dopo","Mentre"], n:"Prima di + infinito."},
+      {q:"Io lavoro in ufficio, mia sorella ___ lavora da casa.", o:["invece","quindi","siccome"], n:"Un confronto fra due persone: invece."}
+     ]},
+    {id:"preposizioni", t:"Le preposizioni", r:
+      "<h2>Le preposizioni</h2>" +
+      "<p><b>a</b> + città, <b>in</b> + nazione e regione (<i>a Torino, in Portogallo, in Toscana</i>). <b>da</b> + persona (<i>dal medico, da Marco</i>). <b>su</b> = sopra (<i>sul divano</i>).</p>" +
+      "<p>Espressioni fisse: <i>a piedi, in macchina, in affitto, in centro, a casa</i>. Con il tempo: <i>alle tre, nel 2020, fra un'ora, da tre anni</i>.</p>" +
+      "<p>Le articolate: <i>a + il = al, a + l' = all', in + la = nella, su + il = sul</i>... Tutta la tabella è nella guida delle preposizioni e in «Preposizioni al volo».</p>",
+     q:[
+      {q:"Abito ___ Torino da due anni.", o:["a","in","da"], n:"A + città."},
+      {q:"Quest'estate vado ___ Portogallo.", o:["in","a","nel"], n:"In + nazione."},
+      {q:"Vado ___ medico alle tre.", o:["dal","al","in"], n:"Da + persona o professione."},
+      {q:"Il gatto dorme ___ divano.", o:["sul","nel","al"], n:"Sopra il divano: sul."},
+      {q:"Torno ___ un'ora.", o:["fra","da","a"], n:"Da adesso in avanti: fra."},
+      {q:"Vado al lavoro ___ piedi.", o:["a","in","con"], n:"A piedi: espressione fissa."},
+      {q:"Siamo arrivati ___ aeroporto in ritardo.", o:["all'","nell'","sull'"], n:"Arrivare a + l'aeroporto: all'."}
+     ]}
+  ];
+
+  var CHIAVE = "icf-ripasso-b1";
+  var mem = {best:{}};
+  try{ var m0 = JSON.parse(localStorage.getItem(CHIAVE) || "null"); if(m0 && m0.best && typeof m0.best === "object") mem.best = m0.best; }catch(e){}
+  function salva(){ try{ localStorage.setItem(CHIAVE, JSON.stringify(mem)); }catch(e){} }
+
+  var cur = null, giro = [], idx = 0, giuste = 0, sbagliate = [], bloccato = false;
+
+  function disegnaTemi(){
+    $("temi").innerHTML = TEMI.map(function(t){
+      var b = mem.best[t.id], pt = b == null ? "" : b + "%";
+      return '<button type="button" data-t="' + t.id + '" aria-pressed="' + (cur === t.id) + '" class="' + (b >= 80 ? "ok" : "") + '">' + esc(t.t) + (pt ? '<span class="pt">' + pt + '</span>' : '') + '</button>';
+    }).join("") + '<button type="button" class="misto" data-t="misto" aria-pressed="' + (cur === "misto") + '">Giro misto</button>';
+    Array.prototype.forEach.call($("temi").querySelectorAll("button"), function(b){ b.addEventListener("click", function(){ apri(b.dataset.t); }); });
+    $("riep").innerHTML = TEMI.map(function(t){
+      var b = mem.best[t.id];
+      return '<li><span>' + esc(t.t) + '</span><span class="v">' + (b == null ? "·" : b + "%") + '</span><span class="b"><i class="' + (b != null && b < 80 ? "basso" : "") + '" style="width:' + (b || 0) + '%"></i></span></li>';
+    }).join("");
+    var tutti = TEMI.every(function(t){ return mem.best[t.id] >= 80; });
+    $("pronta").textContent = tutti ? "Pronta per il test!" : "";
+  }
+
+  function apri(id){
+    cur = id; idx = 0; giuste = 0; sbagliate = [];
+    if(id === "misto"){
+      var tutte = [];
+      TEMI.forEach(function(t){ t.q.forEach(function(x){ tutte.push({x:x, t:t.t}); }); });
+      giro = mescola(tutte).slice(0, 10);
+      $("regola").innerHTML = "<h2>Giro misto</h2><p>Dieci domande da tutti gli argomenti, mescolate, come al test. Prima di cliccare, la frase intera a voce.</p>";
+    } else {
+      var t = TEMI.filter(function(x){ return x.id === id; })[0];
+      giro = mescola(t.q).map(function(x){ return {x:x, t:t.t}; });
+      $("regola").innerHTML = t.r;
+    }
+    disegnaTemi(); domanda();
+  }
+
+  function domanda(){
+    bloccato = false;
+    var tot = giro.length;
+    $("qBarra").style.width = (idx / tot * 100) + "%";
+    if(idx >= tot){ finale(); return; }
+    var it = giro[idx];
+    $("qTema").textContent = it.t;
+    $("qPos").textContent = (idx + 1) + " di " + tot;
+    var opz = mescola(it.x.o);
+    $("qCorpo").innerHTML = '<p class="q">' + esc(it.x.q).replace("___", "<u>&nbsp;</u>") + '</p>' +
+      '<div class="opz">' + opz.map(function(o){ return '<button type="button" data-o="' + esc(o) + '">' + esc(o) + '</button>'; }).join("") + '</div>' +
+      '<p class="spieg" id="spieg"></p><div class="riga" id="avanti" hidden><button class="btn green" type="button" id="nx">Avanti</button></div>';
+    Array.prototype.forEach.call($("qCorpo").querySelectorAll(".opz button"), function(b){
+      b.addEventListener("click", function(){ rispondi(b, it); });
+    });
+  }
+
+  function rispondi(b, it){
+    if(bloccato) return; bloccato = true;
+    var giusta = it.x.o[0], ok = b.dataset.o === giusta;
+    if(ok) giuste++; else sbagliate.push(it.x);
+    b.classList.add(ok ? "si" : "no");
+    if(!ok){ Array.prototype.forEach.call($("qCorpo").querySelectorAll(".opz button"), function(x){ if(x.dataset.o === giusta) x.classList.add("si"); }); }
+    var frase = esc(it.x.q).replace("___", "<b>" + esc(giusta) + "</b>");
+    $("spieg").className = "spieg " + (ok ? "ok" : "ko");
+    $("spieg").innerHTML = (ok ? "<b>Giusto!</b> " : "<b>No.</b> ") + frase + "<br><span style='color:var(--muted)'>" + esc(it.x.n) + "</span>";
+    $("avanti").hidden = false;
+    $("nx").addEventListener("click", function(){ idx++; domanda(); });
+    $("nx").focus();
+  }
+
+  function finale(){
+    var tot = giro.length, pc = Math.round(giuste / tot * 100);
+    if(cur !== "misto"){ if(mem.best[cur] == null || pc > mem.best[cur]){ mem.best[cur] = pc; salva(); } }
+    $("qPos").textContent = "";
+    $("qCorpo").innerHTML = '<div class="fine"><div class="grande-n">' + giuste + ' / ' + tot + '</div>' +
+      '<p>' + (pc >= 80 ? "Argomento a posto." : "Da ripassare: rileggi la regola e rifai il giro.") + '</p></div>' +
+      (sbagliate.length ? '<p class="mini" style="margin-top:0">Da rivedere:</p><ul class="sbagliate">' + sbagliate.map(function(x){ return "<li>" + esc(x.q).replace("___", "<b>" + esc(x.o[0]) + "</b>") + " <span style='color:var(--muted)'>" + esc(x.n) + "</span></li>"; }).join("") + '</ul>' : '') +
+      '<div class="riga"><button class="btn green" type="button" id="rifai">Rifai</button><button class="btn ghost" type="button" id="dopo">Argomento dopo</button></div>';
+    $("rifai").addEventListener("click", function(){ apri(cur); });
+    $("dopo").addEventListener("click", function(){
+      var i = TEMI.map(function(t){ return t.id; }).indexOf(cur);
+      apri(i < 0 || i >= TEMI.length - 1 ? "misto" : TEMI[i + 1].id);
+    });
+    disegnaTemi();
+  }
+
+  $("azzera").addEventListener("click", function(){
+    if(window.confirm("Azzero tutti i punteggi?")){ mem.best = {}; salva(); disegnaTemi(); }
+  });
+  apri(TEMI[0].id);
+})();
+</script>
+</body>
+</html>
