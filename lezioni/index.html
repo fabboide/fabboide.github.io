@@ -290,7 +290,31 @@ function avviaPagina() {
     } catch (err) { return t.toString(); }
   }
 
-  function pianoHtml(p) {
+  /* La data della prossima lezione viene dal calendario, non dal piano.
+     Il piano lo scrive Claude dopo la lezione e si porta dietro la data
+     di allora: se poi lo studente prenota o sposta, quella data resta
+     indietro, e la pagina finiva per mostrare un giorno gia passato
+     proprio sopra le prenotazioni giuste. Il calendario invece e sempre
+     fresco, e questa pagina sa che ore sono.
+
+     Chi non ha pacchetto (gli studenti Preply) qui il calendario non ce
+     l'ha: per loro si mostra la data del piano, ma solo finche non e
+     passata. Meglio nessuna data che una data sbagliata. */
+  function quandoProssima(pr, prossime) {
+    var adesso = Date.now(), date = prossime || [], migliore = null, i, voce, t;
+    for (i = 0; i < date.length; i++) {
+      voce = date[i];
+      t = new Date((voce && typeof voce === "object") ? voce.quando : voce);
+      if (isNaN(t.getTime()) || fineDi(voce, t) <= adesso) continue;
+      if (!migliore || t < migliore) migliore = t;
+    }
+    if (migliore) return migliore;
+    var dal = new Date(pr && pr.quando);
+    if (pr && pr.quando && !isNaN(dal.getTime()) && fineDi(null, dal) > adesso) return dal;
+    return "";
+  }
+
+  function pianoHtml(p, prossime) {
     if (!p) return "";
     var pr = p.prossima || {};
     var ul = p.ultima || {};
@@ -298,7 +322,7 @@ function avviaPagina() {
     var haCompiti = p.compiti && p.compiti.length;
     var haUltima = ul.fatto && ul.fatto.length;
     if (!haProssima && !haCompiti && !haUltima) return "";
-    var quando = dataPiano(pr.quando);
+    var quando = dataPiano(quandoProssima(pr, prossime));
     return '<div class="card piano">' +
       "<h2>Next lesson</h2>" +
       (quando ? '<p class="quando-piano">' + esc(quando) + "</p>" : "") +
@@ -649,7 +673,7 @@ function avviaPagina() {
         '<div id="saldo">' + saldoHtml(total, left, booked, quando) + "</div>" +
         (s.nota ? '<p class="note">' + esc(s.nota) + "</p>" : "") +
       "</div>" +
-      pianoHtml(findPiano(codeFromUrl())) +
+      pianoHtml(findPiano(codeFromUrl()), s.prossime) +
       prenotateHtml(s.prossime) +
       fatteHtml((s.passate || []).concat(finite),
         (fonte.fatte != null ? Number(fonte.fatte) : Number(s.fatte) || 0) + finite.length) +
