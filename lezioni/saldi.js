@@ -60,12 +60,12 @@ var SALDI = {
 
   "luis-q4m": {
     nome: "Luis",
-    pacchetto: 8,
+    pacchetto: 9,
     inizio: "2026-09-28",
     fatte_prima: 0,
     fatte: 8,
     prenotate: 0,
-    rimaste: 0,
+    rimaste: 1,
     passate: [
       "2026-10-09T17:00:00+02:00",
       "2026-10-12T16:30:00+02:00",
@@ -126,12 +126,12 @@ var SALDI = {
 
   "rafaela-yrd": {
     nome: "Rafaela",
-    pacchetto: 46,
+    pacchetto: 50,
     inizio: "2026-09-15",
     fatte_prima: 0,
     fatte: 27,
     prenotate: 2,
-    rimaste: 17,
+    rimaste: 21,
     passate: [
       "2026-09-21T14:00:00+02:00",
       "2026-10-15T09:30:00+02:00",
