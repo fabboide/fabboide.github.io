@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "23 dicembre 2026, 12:28";
+var SALDI_AGGIORNATO = "24 dicembre 2026, 12:28";
 
 var SALDI = {
 
@@ -120,7 +120,7 @@ var SALDI = {
       "2026-12-17T17:00:00+01:00"
     ],
     prossime: [
-      { quando: "2026-12-23T18:00:00+01:00", fine: "2026-12-23T18:50:00+01:00", gestisci: "https://cal.com/booking/4LTPEz2UMwssouGw94Bv3g?changes=true" }
+      { quando: "2027-01-04T18:00:00+01:00", fine: "2027-01-04T18:50:00+01:00", gestisci: "https://cal.com/booking/fVc5TT9K6J3u2n1A2ysjQP?changes=true" }
     ]
   },
 
