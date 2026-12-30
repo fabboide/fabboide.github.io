@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "29 dicembre 2026, 13:31";
+var SALDI_AGGIORNATO = "30 dicembre 2026, 12:52";
 
 var SALDI = {
 
@@ -130,8 +130,8 @@ var SALDI = {
     inizio: "2026-09-15",
     fatte_prima: 0,
     fatte: 29,
-    prenotate: 0,
-    rimaste: 21,
+    prenotate: 10,
+    rimaste: 11,
     passate: [
       "2026-09-21T14:00:00+02:00",
       "2026-10-15T09:30:00+02:00",
@@ -163,7 +163,18 @@ var SALDI = {
       "2026-12-22T10:30:00+01:00",
       "2026-12-23T09:30:00+01:00"
     ],
-    prossime: [],
+    prossime: [
+      { quando: "2027-01-04T11:00:00+01:00", fine: "2027-01-04T11:50:00+01:00", gestisci: "https://cal.com/booking/serszhhtasvFvH3RW4bE4j?changes=true" },
+      { quando: "2027-01-05T10:00:00+01:00", fine: "2027-01-05T10:50:00+01:00", gestisci: "https://cal.com/booking/xz6fuRy7Hu1nzcFE79qpvm?changes=true" },
+      { quando: "2027-01-06T11:30:00+01:00", fine: "2027-01-06T12:20:00+01:00", gestisci: "https://cal.com/booking/e9cMgXALZDyzHigRNQjEdy?changes=true" },
+      { quando: "2027-01-07T10:00:00+01:00", fine: "2027-01-07T10:50:00+01:00", gestisci: "https://cal.com/booking/paWdMWSohXHyPpvGQKgT4T?changes=true" },
+      { quando: "2027-01-08T10:00:00+01:00", fine: "2027-01-08T10:50:00+01:00", gestisci: "https://cal.com/booking/ntvoa6hS6YnoFZvS8QCgUM?changes=true" },
+      { quando: "2027-01-11T11:00:00+01:00", fine: "2027-01-11T11:50:00+01:00", gestisci: "https://cal.com/booking/qUzdJxrm7PuqxeZ68oAjG9?changes=true" },
+      { quando: "2027-01-12T11:30:00+01:00", fine: "2027-01-12T12:20:00+01:00", gestisci: "https://cal.com/booking/hb1FhyjX5GT7gkujfpXj2U?changes=true" },
+      { quando: "2027-01-13T10:30:00+01:00", fine: "2027-01-13T11:20:00+01:00", gestisci: "https://cal.com/booking/hNcELay2DXG99L58dpYDTy?changes=true" },
+      { quando: "2027-01-14T10:30:00+01:00", fine: "2027-01-14T11:20:00+01:00", gestisci: "https://cal.com/booking/rb7ssQuuysSewzkvPAbsXA?changes=true" },
+      { quando: "2027-01-15T10:30:00+01:00", fine: "2027-01-15T11:20:00+01:00", gestisci: "https://cal.com/booking/gSsuc1xVE8je6szbJuLmgL?changes=true" }
+    ],
     promemoria: "Per Fabio: Rafaela prenota con tre indirizzi diversi, scritti ogni volta un po' diversamente. Sono tutti registrati: due in mail-studenti.json e il terzo nel segreto MAIL_STUDENTI_EXTRA su GitHub, quindi adesso le sue lezioni vengono contate tutte."
   },
 
