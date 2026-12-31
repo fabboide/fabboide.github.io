@@ -54,7 +54,7 @@
    mail, niente cifre pagate, codici difficili da indovinare.
    ===================================================================== */
 
-var SALDI_AGGIORNATO = "30 dicembre 2026, 12:52";
+var SALDI_AGGIORNATO = "31 dicembre 2026, 13:18";
 
 var SALDI = {
 
